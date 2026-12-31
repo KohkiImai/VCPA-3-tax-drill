@@ -886,6 +886,10 @@ function langToggle(){
     <button id="lvn" aria-pressed="${!showJa}">VNのみ</button>
     <button id="lja" aria-pressed="${showJa}">VN＋日本語</button></div>`;
 }
+function toCard(){
+  const y = card.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({top: Math.max(0,y), behavior: "instant"});
+}
 function render(){
   if(pos >= order.length){ return renderResult(); }
   const g = order[pos], q = Q[g], r = res[g];
@@ -917,8 +921,8 @@ function render(){
   }));
   card.querySelector("#lvn").onclick=()=>{showJa=false;store.set("vcpa_ja",false);render();};
   card.querySelector("#lja").onclick=()=>{showJa=true;store.set("vcpa_ja",true);render();};
-  card.querySelector("#prev").onclick=()=>{pos--;render();};
-  card.querySelector("#next").onclick=()=>{pos++;render();};
+  card.querySelector("#prev").onclick=()=>{pos--;render();toCard();};
+  card.querySelector("#next").onclick=()=>{pos++;render();toCard();};
 }
 function renderResult(){
   const n = order.filter(g=>res[g]&&res[g].ok).length, done = order.filter(g=>res[g]).length;
@@ -931,8 +935,8 @@ function renderResult(){
     ${progressBar()}
     ${miss.length?`<p class="note">復習する問題：</p><div class="row">${miss.map(x=>`<button class="btn ghost" data-go="${x.i}">${Q[x.g].label}</button>`).join("")}</div>`:`<p>全問正解です。受験テキストで関連する規定も確認しておきましょう。</p>`}
     <div class="row"><button class="btn" id="retry">最初からやり直す</button></div>`;
-  card.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{pos=+b.dataset.go; delete res[order[pos]]; render();});
-  card.querySelector("#retry").onclick=()=>{buildOrder();render();};
+  card.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{pos=+b.dataset.go; delete res[order[pos]]; render(); toCard();});
+  card.querySelector("#retry").onclick=()=>{buildOrder();render();toCard();};
 }
 
 /* vocab view */
