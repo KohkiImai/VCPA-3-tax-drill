@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ベトナムCPA試験 Chuyên đề 3「税務・上級税務管理」の練習問題。ベトナム語＋日本語訳、単語帳つき。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230e6b5c%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27700%27%3EVN%3C/text%3E%3C/svg%3E">
+<title>VCPA 税務ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: single column workbook — tabs on top, one question card at a time, ledger-style tables */
+:root{
+  --ink:#1d2a2e;
+  --muted:#5b6b70;
+  --paper:#f6f7f5;
+  --card:#ffffff;
+  --line:#d9dfdc;
+  --accent:#0e6b5c;      /* ledger green */
+  --accent-soft:#e3f0ec;
+  --mark:#b4442f;        /* red-pen correction */
+  --mark-soft:#f7e6e1;
+  --ok:#2c7a3f; --ok-soft:#e5f2e8;
+  --font-display:"Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif;
+  --font-body:"Noto Sans JP","Be Vietnam Pro",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e4ebe8; --muted:#9db0ab; --paper:#121a19; --card:#1a2523; --line:#2e3d3a;
+    --accent:#5cc4ae; --accent-soft:#1d3a34; --mark:#ef8a72; --mark-soft:#3a2420;
+    --ok:#7fd193; --ok-soft:#1d3524; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e4ebe8; --muted:#9db0ab; --paper:#121a19; --card:#1a2523; --line:#2e3d3a;
+  --accent:#5cc4ae; --accent-soft:#1d3a34; --mark:#ef8a72; --mark-soft:#3a2420;
+  --ok:#7fd193; --ok-soft:#1d3524; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-family:var(--font-display);font-size:13px;letter-spacing:.06em;color:var(--accent);font-weight:600}
+h1{font-family:var(--font-display);font-size:26px;line-height:1.3;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:0}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--font-display);font-size:20px;margin:0}
+h3{font-size:16px;margin:0;color:var(--accent)}
+.prose p,.prose li{max-width:65ch}
+.prose ul{margin:0;padding-left:1.2em}
+.prose p{margin:0}
+.unit{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl{overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;background:var(--accent-soft)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vn{font-family:var(--font-display)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--card);border-radius:8px;padding:10px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{border:0;background:transparent;color:var(--muted);padding:6px 12px;font-size:14px}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+.answer{border-left:4px solid var(--mark);background:var(--mark-soft);padding:16px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:12px}
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress.dense{gap:1px}
+.progress.dense span{border-radius:1px}
+.progress span.ok{background:var(--ok)}
+.progress span.ng{background:var(--mark)}
+.progress span.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qnum{font-family:var(--font-display);font-weight:700;color:var(--accent);font-size:14px}
+.prompt{font-size:17px;white-space:pre-line}
+.ja{color:var(--muted);font-size:14px;display:block}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 12px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-family:var(--font-display);font-weight:700;color:var(--muted);min-width:1.2em}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--mark);background:var(--mark-soft)}
+.opt:disabled{cursor:default}
+.fb{border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;white-space:pre-line}
+.fb.ok{background:var(--ok-soft)}
+.fb.ng{background:var(--mark-soft)}
+.fb strong{font-size:15px}
+.hint{font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+details[open] summary{margin-bottom:8px}
+.score{font-family:var(--font-display);font-size:40px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters input,.filters select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.filters input{flex:1;min-width:180px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.note{font-size:13px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.stack[hidden]{display:none}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
+dl.facts dt{color:var(--muted);font-size:14px}
+dl.facts dd{margin:0}
+#view-quiz{display:flex;flex-direction:column;gap:12px}
+#view-quiz[hidden]{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chip .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.chip[aria-pressed="true"] .cnt{color:var(--card);opacity:.85}
+.chip:hover{border-color:var(--accent)}
+@media (prefers-reduced-motion: no-preference){.opt,.btn{transition:background-color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">VIETNAM CPA · CHUYÊN ĐỀ 3</div>
+    <h1>税務ドリル</h1>
+    <p class="sub"><span class="vn">Thuế và quản lý thuế nâng cao</span>　受験テキスト（2025年3月31日時点の法令）にもとづく</p>
+  </header>
+
+  <nav aria-label="セクション">
+    <a href="#exam" data-view="exam">出題範囲・試験形式</a>
+    <a href="#quiz" data-view="quiz">小問クイズ（VN）</a>
+    <a href="#vocab" data-view="vocab">単語帳</a>
+  </nav>
+
+  <!-- ① EXAM -->
+  <section id="view-exam" class="stack">
+<section class="card">
+    <h2>試験の形式</h2>
+    <dl class="facts">
+      <dt>科目</dt><dd>Chuyên đề 3：税務・上級税務管理</dd>
+      <dt>試験時間</dt><dd>筆記 180分</dd>
+      <dt>合格ライン</dt><dd>10点満点で5点以上</dd>
+      <dt>必要な資格</dt><dd>公認会計士（監査人）と会計実務者の両方</dd>
+    </dl>
+    <p class="note">出題範囲は2025年3月31日までに公布された税法・税務管理の法令（受験テキストより）。</p>
+    <p class="note">試験時間と合格ラインは Circular 129/2012/TT-BTC にもとづきます（その後改正あり）。受験前に最新の財務省告示を確認してください。</p>
+  </section>
+<section class="card">
+    <div class="row"><h2>出題範囲</h2><span class="spacer"></span><span class="tag">9分野</span></div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>ベトナム語</th><th>日本語</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="vn">Những vấn đề chung về thuế</td><td>税の総論</td></tr><tr><td class="num">2</td><td class="vn">Thuế giá trị gia tăng</td><td>付加価値税（VAT）</td></tr><tr><td class="num">3</td><td class="vn">Thuế tiêu thụ đặc biệt</td><td>特別消費税</td></tr><tr><td class="num">4</td><td class="vn">Thuế xuất khẩu, thuế nhập khẩu</td><td>輸出入税</td></tr><tr><td class="num">5</td><td class="vn">Thuế thu nhập doanh nghiệp</td><td>法人所得税（CIT）</td></tr><tr><td class="num">6</td><td class="vn">Thuế thu nhập cá nhân</td><td>個人所得税（PIT）</td></tr><tr><td class="num">7</td><td class="vn">Quản lý thuế</td><td>税務管理</td></tr><tr><td class="num">8</td><td class="vn">Kế hoạch thuế</td><td>タックスプランニング</td></tr><tr><td class="num">9</td><td class="vn">Dịch vụ làm thủ tục về thuế và tư vấn thuế</td><td>税務代理・税務コンサルティングの業務規定</td></tr></tbody>
+    </table></div>
+    <p class="note">ベトナム財務省の受験テキスト（Chuyên đề 3）の構成から作成しています。</p>
+  </section>
+</section>
+
+  <!-- ② QUIZ -->
+  <section id="view-quiz" hidden>
+    <div class="chips" id="topicChips" role="group" aria-label="分野"></div>
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- VOCAB -->
+  <section id="view-vocab" class="card" hidden>
+    <div class="row"><h2>単語帳</h2><span class="spacer"></span><span class="note" id="vcount"></span></div>
+    <div class="filters">
+      <label class="note" for="vq" hidden>検索</label>
+      <input id="vq" type="search" placeholder="ベトナム語・日本語で検索">
+      <label class="note" for="vsel" hidden>問題</label>
+      <select id="vsel"></select>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>問</th><th>ベトナム語</th><th>日本語</th></tr></thead>
+      <tbody id="vbody"></tbody>
+    </table></div>
+  </section>
+
+  <p class="note">問題は、ベトナム財務省の受験テキスト（Chuyên đề 3、2025年3月31日時点の法令）の記述をもとに作成したオリジナル問題です。過去問の転載ではありません。家族控除額など、その後改正された規定があるため、受験年度に適用される法令の範囲を確認してください。</p>
+</div>
+
+<script>
+const TOPICS = {
+  gen:{name:"税の総論", short:"総論"},
+  vat:{name:"VAT", short:"VAT"},
+  sct:{name:"特別消費税", short:"特消"},
+  xnk:{name:"輸出入税", short:"輸出入"},
+  cit:{name:"法人所得税", short:"法人"},
+  pit:{name:"個人所得税", short:"個人"},
+  adm:{name:"税務管理", short:"管理"},
+  agt:{name:"計画・税務代理", short:"代理"}
+};
+const Q = [
+
+ /* ---------- VAT・特別消費税 ---------- */
+ {t:"vat",p:"Theo Luật thuế GTGT số 48/2024/QH15, có mấy mức thuế suất thuế GTGT?",pj:"付加価値税法（法律48/2024/QH15）では、VATの税率は何段階か。",
+  o:[["2 mức: 5% và 10%","2段階：5%と10%"],["3 mức: 0%, 5% và 10%","3段階：0%・5%・10%"],["4 mức: 0%, 5%, 8% và 10%","4段階：0%・5%・8%・10%"],["1 mức: 10%","1段階：10%"]],a:1,
+  h:["Hàng hóa xuất khẩu cũng có một mức thuế suất riêng.","輸出品にも独自の税率がある。"],
+  e:["Luật thuế GTGT quy định 3 mức thuế suất: 0% (hàng hóa, dịch vụ xuất khẩu…), 5% (13 nhóm hàng hóa, dịch vụ) và 10% (các hàng hóa, dịch vụ còn lại). Ngoài ra còn có nhóm không chịu thuế GTGT.","VAT法の税率は3段階：0%（輸出品・輸出サービスなど）、5%（13グループ）、10%（その他）。これとは別に非課税のグループもある。"],
+  v:[["thuế giá trị gia tăng (GTGT)","付加価値税（VAT）"],["thuế suất","税率"],["mức","段階、水準"],["không chịu thuế GTGT","VAT非課税"],["hàng hóa, dịch vụ","物品・サービス"]]},
+ {t:"vat",p:"Mức thuế suất thuế GTGT 0% áp dụng cho đối tượng nào sau đây?",pj:"VAT税率0%が適用されるのは次のうちどれか。",
+  o:[["Hàng hóa, dịch vụ xuất khẩu","輸出される物品・サービス"],["Hàng hóa nhập khẩu để sản xuất","製造用の輸入品"],["Dịch vụ giáo dục, dạy nghề trong nước","国内の教育・職業訓練サービス"],["Mọi hàng hóa của doanh nghiệp có vốn đầu tư nước ngoài","外資企業のすべての物品"]],a:0,
+  h:["Thuế suất 0% khác với \"không chịu thuế\".","0%税率は「非課税」とは別物。"],
+  e:["Thuế suất 0% áp dụng đối với hàng hóa, dịch vụ xuất khẩu và hàng hóa, dịch vụ xuất khẩu khác (kể cả hàng không chịu thuế GTGT khi xuất khẩu), trừ một số trường hợp. Phải đáp ứng điều kiện như hợp đồng với bên nước ngoài, chứng từ thanh toán không dùng tiền mặt, tờ khai hải quan.","0%税率は輸出される物品・サービス（輸出時の非課税品を含む）に適用される（一部例外あり）。外国側との契約、非現金決済の証憑、税関申告書などの要件を満たす必要がある。"],
+  v:[["xuất khẩu / nhập khẩu","輸出／輸入"],["thuế suất 0%","0%税率（免税）"],["chứng từ thanh toán không dùng tiền mặt","非現金決済の証憑"],["tờ khai hải quan","税関申告書"],["bên nước ngoài","外国側（外国の相手方）"]]},
+ {t:"vat",p:"Cơ sở kinh doanh (trừ hộ, cá nhân kinh doanh) có doanh thu hằng năm từ bao nhiêu trở lên thì áp dụng phương pháp khấu trừ thuế GTGT?",pj:"事業所（個人事業主・世帯を除く）は、年間売上高がいくら以上になると控除法でVATを計算するか。",
+  o:[["500 triệu đồng","5億ドン"],["01 tỷ đồng","10億ドン"],["03 tỷ đồng","30億ドン"],["10 tỷ đồng","100億ドン"]],a:1,
+  h:["Dưới mức này, doanh nghiệp tính thuế trực tiếp trên doanh thu (trừ khi tự nguyện khấu trừ).","この額未満なら売上直接法（任意で控除法も可）。"],
+  e:["Phương pháp khấu trừ áp dụng cho cơ sở kinh doanh có doanh thu hằng năm từ 01 tỷ đồng trở lên (trừ hộ, cá nhân kinh doanh) hoặc tự nguyện áp dụng. Doanh nghiệp có doanh thu dưới 01 tỷ đồng áp dụng phương pháp trực tiếp trên doanh thu.","控除法は年間売上高10億ドン以上の事業所（個人事業主・世帯を除く）、または任意選択した事業所に適用。10億ドン未満の企業は売上直接法。"],
+  v:[["phương pháp khấu trừ","控除法（仕入税額控除方式）"],["phương pháp trực tiếp trên doanh thu","売上直接法"],["doanh thu hằng năm","年間売上高"],["tự nguyện","任意に、自主的に"],["hộ, cá nhân kinh doanh","個人事業世帯・個人事業主"],["tỷ đồng","10億ドン"]]},
+ {t:"vat",p:"Doanh nghiệp có thuế GTGT đầu vào 100 dùng chung cho hoạt động chịu thuế và không chịu thuế GTGT, không hạch toán riêng được. Doanh thu chịu thuế 600, doanh thu không chịu thuế 400. Số thuế GTGT đầu vào được khấu trừ là?",pj:"仕入VAT100が課税・非課税の両方の事業に共通して使われ、区分できない。課税売上600、非課税売上400。控除できる仕入VATは？",
+  o:[["100",""],["60",""],["40",""],["0",""]],a:1,
+  h:["Phân bổ theo tỷ lệ doanh thu chịu thuế / tổng doanh thu.","課税売上÷総売上の割合で按分。"],
+  e:["Thuế GTGT đầu vào dùng chung được khấu trừ theo tỷ lệ doanh thu chịu thuế so với tổng doanh thu: 100 × 600 ÷ 1.000 = 60. Phần không được khấu trừ (40) được tính vào chi phí tính thuế TNDN hoặc nguyên giá TSCĐ (nếu có chứng từ thanh toán hợp lệ).","共通の仕入VATは課税売上割合で控除：100×600÷1,000＝60。控除できない40は法人税の損金または固定資産の取得原価に算入（適正な決済証憑がある場合）。"],
+  v:[["thuế GTGT đầu vào / đầu ra","仕入VAT／売上VAT"],["được khấu trừ","控除できる"],["dùng chung","共通で使う"],["hạch toán riêng","区分経理する"],["tỷ lệ","割合"],["nguyên giá TSCĐ","固定資産の取得原価"]]},
+ {t:"sct",p:"Cơ sở sản xuất bán hàng chịu thuế TTĐB với giá bán chưa có thuế GTGT là 260 (không chịu thuế bảo vệ môi trường), thuế suất TTĐB 30%. Số thuế TTĐB phải nộp là?",pj:"製造事業所が特別消費税の課税品をVAT抜き価格260で販売した（環境保護税なし）。特別消費税率30%。納付すべき特別消費税は？",
+  o:[["60",""],["78",""],["200",""],["46",""]],a:0,
+  h:["Giá tính thuế TTĐB là giá chưa có thuế TTĐB.","特別消費税の課税標準は、特別消費税抜きの価格。"],
+  e:["Giá tính thuế TTĐB = (giá bán chưa có thuế GTGT − thuế BVMT) ÷ (1 + thuế suất TTĐB) = 260 ÷ 1,3 = 200. Thuế TTĐB = 200 × 30% = 60. (260 × 30% = 78 là sai vì 260 đã gồm thuế TTĐB.)","課税標準＝(VAT抜き価格−環境保護税)÷(1＋特別消費税率)＝260÷1.3＝200。特別消費税＝200×30%＝60。（260は特別消費税込みなので、260×30%＝78は誤り。）"],
+  v:[["thuế tiêu thụ đặc biệt (TTĐB)","特別消費税"],["giá tính thuế","課税標準（課税価格）"],["thuế bảo vệ môi trường (BVMT)","環境保護税"],["cơ sở sản xuất","製造事業所"],["chưa có thuế","税抜き"]]},
+ {t:"sct",p:"Cơ sở B nhập khẩu 100 máy điều hòa, đã nộp thuế TTĐB khâu nhập khẩu 100. Trong kỳ bán hết 100 máy, thuế TTĐB phát sinh khi bán ra trong nước là 120. Số thuế TTĐB B phải nộp trong kỳ là?",pj:"事業所Bはエアコン100台を輸入し、輸入段階の特別消費税100を納付済み。当期に100台を全部国内で販売し、販売時の特別消費税は120。Bが当期に納付する特別消費税は？",
+  o:[["120",""],["20",""],["220",""],["0",""]],a:1,
+  h:["Thuế TTĐB đã nộp ở khâu nhập khẩu được khấu trừ.","輸入段階で納付した特別消費税は控除できる。"],
+  e:["Thuế TTĐB phải nộp = thuế TTĐB khâu bán ra − thuế TTĐB đã nộp ở khâu nhập khẩu tương ứng với hàng đã bán = 120 − 100 = 20.","納付額＝販売段階の特別消費税−販売分に対応する輸入段階の納付額＝120−100＝20。"],
+  v:[["khâu nhập khẩu / khâu bán ra","輸入段階／販売段階"],["biên lai nộp thuế","納税領収書"],["phát sinh","発生する"],["phải nộp","納付すべき"]]},
+
+ /* ---------- 法人所得税 ---------- */
+ {t:"cit",p:"Thuế suất thuế TNDN phổ thông hiện hành (theo tài liệu ôn thi) là?",pj:"現行の法人所得税の標準税率（受験テキストによる）は？",
+  o:[["17%",""],["20%",""],["22%",""],["25%",""]],a:1,
+  h:["Thuế TNDN dùng thuế suất phổ thông, không lũy tiến.","法人所得税は累進ではなく標準税率を使う。"],
+  e:["Thuế TNDN là thuế trực thu, dùng thuế suất phổ thông 20% trên thu nhập tính thuế; ngoài ra có các mức thuế suất ưu đãi (10%, 15%, 17%) và mức riêng cho một số ngành.","法人所得税は直接税で、課税所得に標準税率20%を適用する。そのほか優遇税率（10%・15%・17%）や一部業種の特別税率がある。"],
+  v:[["thuế thu nhập doanh nghiệp (TNDN)","法人所得税（CIT）"],["thuế suất phổ thông","標準税率"],["thu nhập tính thuế","課税所得"],["thuế trực thu","直接税"],["lũy tiến","累進"]]},
+ {t:"cit",p:"Doanh nghiệp bị lỗ sau khi quyết toán thuế được chuyển lỗ như thế nào?",pj:"税務確定申告の結果、欠損となった企業は欠損金をどう繰り越すか。",
+  o:[["Chuyển toàn bộ và liên tục, không quá 5 năm kể từ năm tiếp sau năm phát sinh lỗ","全額を連続して、欠損発生年の翌年から5年以内"],["Chuyển tối đa 50% số lỗ mỗi năm, không giới hạn thời gian","毎年欠損の50%まで、期間制限なし"],["Chuyển không quá 3 năm, được chọn năm chuyển","3年以内、繰越年を選択可"],["Chuyển ngược về năm trước để hoàn thuế","前年に繰り戻して還付を受ける"]],a:0,
+  h:["\"Toàn bộ và liên tục\".","「全額・連続」。"],
+  e:["Doanh nghiệp sau khi quyết toán thuế mà bị lỗ thì chuyển toàn bộ và liên tục số lỗ vào thu nhập của những năm tiếp theo; thời gian chuyển lỗ tính liên tục không quá 5 năm kể từ năm tiếp sau năm phát sinh lỗ. Việt Nam không cho chuyển lỗ về trước.","確定申告で欠損となった場合、翌年以降の所得に全額を連続して繰り越す。期間は欠損発生年の翌年から連続5年以内。繰戻しは認められない。"],
+  v:[["chuyển lỗ","欠損金の繰越し"],["quyết toán thuế","税務確定申告（年次精算）"],["toàn bộ và liên tục","全額かつ連続して"],["năm phát sinh lỗ","欠損発生年"],["hoàn thuế","税金の還付"]]},
+ {t:"cit",p:"Thu nhập của doanh nghiệp từ dự án đầu tư mới tại địa bàn có điều kiện kinh tế – xã hội đặc biệt khó khăn, khu kinh tế, khu công nghệ cao được hưởng ưu đãi thuế suất nào?",pj:"社会経済的に特に困難な地域、経済区、ハイテク区での新規投資プロジェクトからの所得には、どの優遇税率が適用されるか。",
+  o:[["10% trong 15 năm","15年間10%"],["15% trong 10 năm","10年間15%"],["17% trong 10 năm","10年間17%"],["5% trong 5 năm","5年間5%"]],a:0,
+  h:["Ưu đãi thuế suất cao nhất (thấp nhất về mức thuế).","最も手厚い（税率の低い）優遇。"],
+  e:["Thuế suất 10% trong thời hạn 15 năm áp dụng đối với thu nhập từ dự án đầu tư mới tại địa bàn có điều kiện KT–XH đặc biệt khó khăn, khu kinh tế, khu công nghệ cao… Mức 17% trong 10 năm áp dụng cho dự án mới tại địa bàn có điều kiện KT–XH khó khăn.","15年間10%の税率は、特に困難な地域・経済区・ハイテク区などの新規投資プロジェクトの所得に適用。困難な地域の新規プロジェクトは10年間17%。"],
+  v:[["ưu đãi thuế","税制優遇"],["dự án đầu tư mới","新規投資プロジェクト"],["địa bàn có điều kiện kinh tế – xã hội đặc biệt khó khăn","社会経済的に特に困難な地域"],["khu kinh tế / khu công nghệ cao","経済区／ハイテク区"],["thời hạn","期間"]]},
+ {t:"cit",p:"Ưu đãi về thời gian miễn, giảm thuế TNDN cao nhất đối với dự án đầu tư thuộc diện ưu đãi đặc biệt (như địa bàn đặc biệt khó khăn, khu kinh tế, khu công nghệ cao) là?",pj:"特別優遇の対象となる投資プロジェクト（特に困難な地域・経済区・ハイテク区など）に対する法人所得税の免税・減税期間の優遇で、最も手厚いものは？",
+  o:[["Miễn 2 năm, giảm 50% trong 4 năm tiếp theo","2年免税、続く4年50%減税"],["Miễn 4 năm, giảm 50% trong 9 năm tiếp theo","4年免税、続く9年50%減税"],["Miễn 5 năm, giảm 50% trong 10 năm tiếp theo","5年免税、続く10年50%減税"],["Miễn toàn bộ trong 15 năm","15年間全額免税"]],a:1,
+  h:["\"4 + 9\".","「4＋9」。"],
+  e:["Miễn thuế 4 năm, giảm 50% số thuế phải nộp trong 9 năm tiếp theo áp dụng cho thu nhập từ các dự án đầu tư hưởng ưu đãi thuế suất 10% trong 15 năm (địa bàn đặc biệt khó khăn, khu kinh tế, khu công nghệ cao…). Mức thông dụng khác: miễn 2 năm, giảm 50% trong 4 năm tiếp theo.","4年免税・続く9年50%減税は、15年間10%の税率優遇を受けるプロジェクト（特に困難な地域・経済区・ハイテク区など）の所得に適用。もう一つの一般的な優遇は2年免税・4年50%減税。"],
+  v:[["miễn thuế / giảm thuế","免税／減税"],["giảm 50% số thuế phải nộp","納付税額を50%減額"],["năm tiếp theo","続く年、翌年以降"],["ưu đãi đặc biệt","特別優遇"]]},
+
+ /* ---------- 個人所得税 ---------- */
+ {t:"pit",p:"Cá nhân được coi là cá nhân cư trú tại Việt Nam nếu có mặt tại Việt Nam từ bao nhiêu ngày trở lên?",pj:"個人がベトナムの居住者とみなされるのは、ベトナムに何日以上滞在した場合か。",
+  o:[["90 ngày trong năm dương lịch","暦年で90日"],["120 ngày trong năm dương lịch","暦年で120日"],["183 ngày trong năm dương lịch hoặc 12 tháng liên tục kể từ ngày đầu tiên có mặt","暦年、または最初の入国日から連続12か月で183日"],["365 ngày liên tục","連続365日"]],a:2,
+  h:["Hai cách đếm: năm dương lịch hoặc 12 tháng liên tục.","数え方は2つ：暦年か連続12か月。"],
+  e:["Cá nhân cư trú là người có mặt tại Việt Nam từ 183 ngày trở lên tính trong một năm dương lịch hoặc trong 12 tháng liên tục kể từ ngày đầu tiên có mặt, hoặc có nơi ở thường xuyên tại Việt Nam. Cá nhân cư trú nộp thuế trên thu nhập toàn cầu; không cư trú chỉ nộp trên thu nhập phát sinh tại Việt Nam.","居住者とは、暦年または最初の入国日から連続12か月でベトナムに183日以上滞在した者、またはベトナムに恒常的な住所を持つ者。居住者は全世界所得、非居住者はベトナム源泉所得だけに課税される。"],
+  v:[["cá nhân cư trú / không cư trú","居住者／非居住者"],["có mặt tại Việt Nam","ベトナムに滞在する"],["năm dương lịch","暦年"],["12 tháng liên tục","連続12か月"],["nơi ở thường xuyên","恒常的な住所"],["thu nhập phát sinh tại Việt Nam","ベトナム源泉所得"]]},
+ {t:"pit",p:"Thuế TNCN đối với thu nhập từ tiền lương, tiền công của cá nhân KHÔNG cư trú được tính như thế nào?",pj:"非居住者の給与所得に対する個人所得税はどう計算するか。",
+  o:[["Áp dụng biểu thuế lũy tiến từng phần 5%–35%","5%〜35%の超過累進税率"],["Thu nhập chịu thuế × thuế suất 20%","課税対象所得×20%"],["Thu nhập chịu thuế × thuế suất 10%","課税対象所得×10%"],["Được miễn thuế","非課税"]],a:1,
+  h:["Cá nhân không cư trú không được giảm trừ gia cảnh.","非居住者には家族控除がない。"],
+  e:["Thuế TNCN đối với thu nhập từ tiền lương, tiền công của cá nhân không cư trú = thu nhập chịu thuế × 20% (thuế suất toàn phần, không giảm trừ gia cảnh). Cá nhân cư trú áp dụng biểu thuế lũy tiến từng phần.","非居住者の給与所得税＝課税対象所得×20%（比例税率、家族控除なし）。居住者は超過累進税率。"],
+  v:[["thuế thu nhập cá nhân (TNCN)","個人所得税（PIT）"],["tiền lương, tiền công","給与・賃金"],["thu nhập chịu thuế","課税対象所得"],["biểu thuế lũy tiến từng phần","超過累進税率表"],["giảm trừ gia cảnh","家族控除（扶養控除）"]]},
+ {t:"pit",p:"Theo tài liệu ôn thi (Nghị quyết 954/2020/UBTVQH14), mức giảm trừ gia cảnh đối với bản thân người nộp thuế và mỗi người phụ thuộc lần lượt là?",pj:"受験テキスト（国会常務委員会決議954/2020）によれば、納税者本人と扶養家族1人当たりの家族控除額はそれぞれいくらか。",
+  o:[["9 triệu và 3,6 triệu đồng/tháng","月900万ドンと360万ドン"],["11 triệu và 4,4 triệu đồng/tháng","月1,100万ドンと440万ドン"],["15,5 triệu và 6,2 triệu đồng/tháng","月1,550万ドンと620万ドン"],["11 triệu và 3,6 triệu đồng/tháng","月1,100万ドンと360万ドン"]],a:1,
+  h:["Mức áp dụng trong phạm vi thi năm 2025.","2025年試験の範囲で適用される額。"],
+  e:["Theo Nghị quyết 954/2020/UBTVQH14: bản thân người nộp thuế 11 triệu đồng/tháng; mỗi người phụ thuộc 4,4 triệu đồng/tháng. Lưu ý: sau thời điểm của tài liệu ôn thi, mức giảm trừ đã được điều chỉnh tăng; cần kiểm tra phạm vi văn bản áp dụng cho năm dự thi.","決議954/2020：本人は月1,100万ドン、扶養家族1人当たり月440万ドン。注意：受験テキストの時点より後に控除額は引き上げられている。受験年度に適用される法令の範囲を確認すること。"],
+  v:[["người nộp thuế","納税者"],["người phụ thuộc","扶養家族"],["bản thân","本人"],["Nghị quyết … UBTVQH","国会常務委員会決議"],["lần lượt là","それぞれ〜である"]]},
+ {t:"pit",p:"Anh B là cá nhân cư trú, thu nhập chịu thuế từ tiền lương tháng này là 30 triệu đồng (đã trừ bảo hiểm bắt buộc), có 01 người phụ thuộc. Áp dụng mức giảm trừ 11 triệu/4,4 triệu. Thu nhập tính thuế tháng này là?",pj:"Bさんは居住者。今月の給与の課税対象所得は3,000万ドン（強制保険料控除後）、扶養家族1人。控除額は1,100万／440万ドンを使う。今月の課税所得は？",
+  o:[["30 triệu","3,000万"],["19 triệu","1,900万"],["14,6 triệu","1,460万"],["25,6 triệu","2,560万"]],a:2,
+  h:["Trừ giảm trừ bản thân và người phụ thuộc.","本人控除と扶養控除を差し引く。"],
+  e:["Thu nhập tính thuế = 30 − (11 + 4,4) = 14,6 triệu đồng.","課税所得＝30−(11＋4.4)＝14.6（百万ドン）。"],
+  v:[["thu nhập tính thuế","課税所得"],["bảo hiểm bắt buộc","強制保険（社会保険など）"],["đã trừ","差し引き済みの"],["tháng này","今月"]]},
+ {t:"pit",p:"Tiếp câu trước: số thuế TNCN anh B phải nộp tháng này (theo biểu lũy tiến: đến 5 triệu 5%; trên 5–10 triệu 10%; trên 10–18 triệu 15%…) là?",pj:"前問の続き：Bさんの今月の個人所得税（累進税率表：500万まで5%、500万超〜1,000万10%、1,000万超〜1,800万15%…）は？",
+  o:[["1,44 triệu","144万"],["2,19 triệu","219万"],["1,46 triệu","146万"],["0,73 triệu","73万"]],a:0,
+  h:["Tính theo từng bậc, không nhân cả 14,6 triệu với một thuế suất.","段階ごとに計算する。1,460万全体に1つの税率を掛けない。"],
+  e:["Bậc 1: 5 × 5% = 0,25; bậc 2: 5 × 10% = 0,5; bậc 3: (14,6 − 10) × 15% = 0,69 → tổng 1,44 triệu đồng. (14,6 × 15% = 2,19 là sai.)","第1段階5×5%＝0.25、第2段階5×10%＝0.5、第3段階(14.6−10)×15%＝0.69→合計1.44（百万ドン）。（14.6×15%＝2.19は誤り。）"],
+  v:[["bậc (thuế)","（税率の）段階"],["tính theo từng bậc","段階ごとに計算する"],["số thuế phải nộp","納付税額"],["trên … đến …","〜超〜以下"]]},
+ {t:"pit",p:"Theo biểu thuế lũy tiến từng phần (tài liệu ôn thi), thuế suất cao nhất đối với thu nhập từ tiền lương, tiền công của cá nhân cư trú và ngưỡng áp dụng là?",pj:"超過累進税率表（受験テキスト）で、居住者の給与所得に対する最高税率と、その適用基準は？",
+  o:[["30%, trên 52 triệu đồng/tháng","30%、月5,200万ドン超"],["35%, trên 80 triệu đồng/tháng","35%、月8,000万ドン超"],["35%, trên 100 triệu đồng/tháng","35%、月1億ドン超"],["40%, trên 80 triệu đồng/tháng","40%、月8,000万ドン超"]],a:1,
+  h:["Biểu thuế có 7 bậc, từ 5% đến …","税率表は7段階で、5%から…"],
+  e:["Biểu thuế 7 bậc: 5% (đến 5 triệu/tháng), 10%, 15%, 20%, 25%, 30% (trên 52 đến 80 triệu), 35% (trên 80 triệu/tháng; trên 960 triệu/năm). Lưu ý: biểu thuế có thể được sửa đổi sau thời điểm của tài liệu ôn thi.","7段階：5%（月500万まで）、10%、15%、20%、25%、30%（5,200万超〜8,000万）、35%（月8,000万超、年9億6,000万超）。注意：受験テキストの時点より後に改正されている可能性がある。"],
+  v:[["thuế suất cao nhất","最高税率"],["ngưỡng","基準額、しきい値"],["triệu đồng/tháng","百万ドン／月"]]},
+
+ /* ---------- 税務管理 ---------- */
+ {t:"adm",p:"Thời hạn nộp hồ sơ quyết toán thuế năm (ví dụ quyết toán thuế TNDN) chậm nhất là?",pj:"年次の確定申告書（例：法人所得税の確定申告）の提出期限は？",
+  o:[["Ngày cuối cùng của tháng đầu tiên kể từ ngày kết thúc năm","年度終了日から1か月目の末日"],["Ngày cuối cùng của tháng thứ 3 kể từ ngày kết thúc năm dương lịch hoặc năm tài chính","暦年または事業年度の終了日から3か月目の末日"],["Ngày 30 tháng 6 năm sau","翌年6月30日"],["Ngày cuối cùng của tháng thứ 4 kể từ ngày kết thúc năm","年度終了日から4か月目の末日"]],a:1,
+  h:["Áp dụng cho hồ sơ quyết toán thuế năm.","年次確定申告の期限。"],
+  e:["Hồ sơ quyết toán thuế năm nộp chậm nhất là ngày cuối cùng của tháng thứ 3 kể từ ngày kết thúc năm dương lịch hoặc năm tài chính. (Hồ sơ khai thuế năm khác: chậm nhất ngày cuối cùng của tháng đầu tiên của năm dương lịch hoặc năm tài chính.)","年次確定申告書は、暦年または事業年度の終了日から3か月目の末日までに提出する。（その他の年次申告書は、暦年または事業年度の最初の月の末日まで。）"],
+  v:[["hồ sơ quyết toán thuế năm","年次確定申告書"],["thời hạn nộp","提出期限"],["chậm nhất","遅くとも"],["năm tài chính","事業年度"],["hồ sơ khai thuế","税務申告書"]]},
+ {t:"adm",p:"Tổng số thuế TNDN đã tạm nộp của 04 quý không được thấp hơn bao nhiêu % số thuế TNDN phải nộp theo quyết toán năm?",pj:"4四半期に予定納付した法人所得税の合計は、年次確定額の何%を下回ってはならないか。",
+  o:[["60%",""],["75%",""],["80%",""],["90%",""]],a:2,
+  h:["Nếu nộp thiếu so với mức này thì phải nộp tiền chậm nộp trên phần thiếu.","下回った場合、不足分に延滞金がかかる。"],
+  e:["Tổng số thuế TNDN đã tạm nộp của 04 quý không được thấp hơn 80% số thuế phải nộp theo quyết toán năm. Nếu nộp thiếu, phải nộp tiền chậm nộp trên số thuế nộp thiếu kể từ ngày tiếp sau ngày cuối cùng của thời hạn tạm nộp quý 4.","4四半期の予定納付額の合計は、年次確定額の80%以上でなければならない。不足した場合、第4四半期の予定納付期限の翌日から不足額に延滞金がかかる。"],
+  v:[["tạm nộp (thuế)","予定納付（中間納付）"],["quý","四半期"],["nộp thiếu","過少納付"],["tiền chậm nộp","延滞金"],["không được thấp hơn","〜を下回ってはならない"]]},
+ {t:"adm",p:"Mức tính tiền chậm nộp tiền thuế theo Luật Quản lý thuế là?",pj:"税務管理法による延滞金の率は？",
+  o:[["0,02%/ngày","1日0.02%"],["0,03%/ngày","1日0.03%"],["0,05%/ngày","1日0.05%"],["10%/năm","年10%"]],a:1,
+  h:["Tính theo ngày, liên tục từ ngày tiếp theo ngày cuối cùng của thời hạn nộp.","日割りで、納付期限の翌日から連続して計算。"],
+  e:["Mức tính tiền chậm nộp bằng 0,03%/ngày trên số tiền thuế chậm nộp, tính liên tục kể từ ngày tiếp theo ngày cuối cùng của thời hạn nộp thuế đến ngày liền kề trước ngày nộp tiền vào ngân sách.","延滞金は延滞税額に対して1日0.03%。納付期限の翌日から、国庫に納付した日の前日まで連続して計算する。"],
+  v:[["Luật Quản lý thuế","税務管理法"],["chậm nộp","納付遅延"],["số tiền thuế","税額"],["ngân sách nhà nước","国家予算（国庫）"],["tính liên tục","連続して計算する"]]},
+ /* ---------- 総論 ---------- */
+ {t:"gen",p:"Yếu tố nào được coi là quan trọng nhất (\"linh hồn\") của một sắc thuế, trả lời câu hỏi \"thu bao nhiêu\"?",pj:"税の構成要素のうち最も重要な（「魂」とされる）、「いくら徴収するか」に答える要素はどれか。",
+  o:[["Tên gọi","名称"],["Người nộp thuế","納税者"],["Cơ sở thuế","課税標準（課税ベース）"],["Mức thuế","税率（税額水準）"]],a:3,
+  h:["Cơ sở thuế trả lời \"tính trên cái gì\".","課税標準は「何に課税するか」に答える。"],
+  e:["Các yếu tố cấu thành sắc thuế: tên gọi, người nộp thuế, cơ sở thuế (tính trên cái gì), mức thuế (thu bao nhiêu – yếu tố quan trọng nhất)…","税の構成要素：名称、納税者、課税標準（何に課税するか）、税率（いくら徴収するか＝最も重要な要素）など。"],
+  v:[["sắc thuế","税目"],["yếu tố cấu thành","構成要素"],["cơ sở thuế","課税標準（課税ベース）"],["mức thuế","税率、税額水準"]]},
+ {t:"gen",p:"Mức thuế được ấn định bằng một số tiền cố định trên đơn vị vật lý của cơ sở thuế (ví dụ: thuế bảo vệ môi trường đối với than 30.000 đồng/tấn) gọi là gì?",pj:"課税標準の物理的単位当たりの定額で定める税率（例：石炭の環境保護税 1トン3万ドン）を何というか。",
+  o:[["Mức thuế tuyệt đối","従量税（絶対税率）"],["Thuế suất tỷ lệ","比例税率"],["Thuế suất lũy tiến","累進税率"],["Thuế suất ưu đãi","優遇税率"]],a:0,
+  h:["Không phải tỷ lệ phần trăm.","パーセンテージではない。"],
+  e:["Mức thuế tuyệt đối: ấn định bằng mức tuyệt đối trên đơn vị vật lý. Mức thuế tương đối (thuế suất): tỷ lệ % trên đơn vị giá trị, gồm thuế suất tỷ lệ (không đổi, ví dụ thuế TNDN 20%) và lũy tiến (tăng dần theo cơ sở thuế).","従量税（絶対税率）は物理的単位当たりの定額。相対税率（税率）は価値に対する%で、比例税率（一定、例：法人税20%）と累進税率（課税標準に応じて上昇）がある。"],
+  v:[["mức thuế tuyệt đối","従量税（絶対税率）"],["mức thuế tương đối","相対税率（従価）"],["thuế suất tỷ lệ","比例税率"],["thuế suất lũy tiến","累進税率"],["thuế bảo vệ môi trường","環境保護税"]]},
+ {t:"gen",p:"Thuế TNCN đối với thu nhập từ tiền lương của cá nhân cư trú áp dụng loại thuế suất nào?",pj:"居住者の給与所得に対する個人所得税は、どの種類の税率を適用するか。",
+  o:[["Thuế suất tỷ lệ cố định","一定の比例税率"],["Thuế suất lũy tiến từng phần","超過累進税率"],["Mức thuế tuyệt đối","従量税"],["Thuế suất lũy thoái","逆進税率"]],a:1,
+  h:["Thuế suất tăng dần theo từng bậc thu nhập.","所得の段階ごとに税率が上がる。"],
+  e:["Thu nhập từ tiền lương của cá nhân cư trú áp dụng biểu thuế lũy tiến từng phần 7 bậc (5%–35%); thuế TNDN dùng thuế suất phổ thông (tỷ lệ).","居住者の給与所得には7段階（5%〜35%）の超過累進税率を適用する。法人税は標準税率（比例税率）。"],
+  v:[["lũy tiến từng phần","超過累進"],["lũy thoái","逆進"],["biểu thuế","税率表"]]},
+ {t:"gen",p:"Thuế nào sau đây là thuế gián thu?",pj:"次のうち間接税はどれか。",
+  o:[["Thuế thu nhập doanh nghiệp","法人所得税"],["Thuế thu nhập cá nhân","個人所得税"],["Thuế giá trị gia tăng","付加価値税"],["Thuế sử dụng đất nông nghiệp","農地使用税"]],a:2,
+  h:["Người nộp thuế và người chịu thuế khác nhau.","納税者と担税者が異なる。"],
+  e:["Thuế gián thu (VAT, TTĐB, XNK) được cộng vào giá bán, người tiêu dùng là người chịu thuế còn doanh nghiệp là người nộp thuế. Thuế TNDN, TNCN là thuế trực thu.","間接税（VAT・特別消費税・輸出入税）は販売価格に上乗せされ、担税者は消費者、納税者は企業。法人所得税・個人所得税は直接税。"],
+  v:[["thuế gián thu / trực thu","間接税／直接税"],["người chịu thuế","担税者"],["người nộp thuế","納税者"]]},
+
+ /* ---------- VAT ---------- */
+ {t:"vat",p:"Theo Luật thuế GTGT, giá tính thuế GTGT đối với hàng hóa chịu thuế TTĐB bán ra là?",pj:"VAT法上、特別消費税の課税品を販売する場合のVAT課税標準は？",
+  o:[["Giá bán chưa có thuế TTĐB và chưa có thuế GTGT","特別消費税抜き・VAT抜きの価格"],["Giá bán đã có thuế TTĐB nhưng chưa có thuế GTGT","特別消費税込み・VAT抜きの価格"],["Giá bán đã có thuế GTGT","VAT込みの価格"],["Giá vốn hàng bán","売上原価"]],a:1,
+  h:["Thuế TTĐB nằm trong giá tính VAT.","特別消費税はVATの課税標準に含まれる。"],
+  e:["Giá tính thuế GTGT là giá bán chưa có thuế GTGT; đối với hàng chịu thuế TTĐB và/hoặc thuế BVMT là giá đã có thuế TTĐB, thuế BVMT nhưng chưa có thuế GTGT.","VATの課税標準はVAT抜き価格。特別消費税や環境保護税の課税品は、それらの税を含みVATを含まない価格。"],
+  v:[["giá tính thuế GTGT","VATの課税標準"],["đã có / chưa có","〜込み／〜抜き"],["thuế BVMT","環境保護税"]]},
+ {t:"vat",p:"Doanh nghiệp nhập khẩu hàng hóa: trị giá tính thuế nhập khẩu 1.000, thuế suất thuế nhập khẩu 20%, hàng chịu thuế TTĐB 50%, thuế suất GTGT 10%. Thuế GTGT khâu nhập khẩu là bao nhiêu?",pj:"輸入品：輸入税の課税価格1,000、輸入税率20%、特別消費税率50%、VAT税率10%。輸入段階のVATは？",
+  o:[["100",""],["120",""],["180",""],["150",""]],a:2,
+  h:["Giá tính VAT hàng nhập khẩu = trị giá tính thuế NK + thuế NK + thuế TTĐB.","輸入品のVAT課税標準＝輸入課税価格＋輸入税＋特別消費税。"],
+  e:["Thuế NK = 1.000 × 20% = 200; thuế TTĐB = (1.000 + 200) × 50% = 600; giá tính VAT = 1.000 + 200 + 600 = 1.800; VAT = 1.800 × 10% = 180.","輸入税＝1,000×20%＝200、特別消費税＝(1,000＋200)×50%＝600、VAT課税標準＝1,000＋200＋600＝1,800、VAT＝180。"],
+  v:[["trị giá tính thuế nhập khẩu","輸入税の課税価格"],["khâu nhập khẩu","輸入段階"],["thuế nhập khẩu bổ sung","追加輸入税"]]},
+ {t:"vat",p:"Hàng hóa dùng để khuyến mại theo quy định của pháp luật về thương mại có giá tính thuế GTGT là bao nhiêu?",pj:"商法の規定に従った販促（景品）用の物品のVAT課税標準は？",
+  o:[["Giá vốn của hàng khuyến mại","景品の原価"],["Giá bán của hàng cùng loại","同種品の販売価格"],["Bằng không (0)","ゼロ"],["50% giá bán thông thường","通常価格の50%"]],a:2,
+  h:["Khác với hàng biếu, tặng, tiêu dùng nội bộ.","贈答・自家消費品とは扱いが異なる。"],
+  e:["Hàng hóa, dịch vụ dùng để trao đổi, tiêu dùng nội bộ, biếu, tặng, cho: giá tính thuế là giá của hàng cùng loại hoặc tương đương. Hàng dùng để khuyến mại theo pháp luật thương mại: giá tính thuế bằng 0.","交換・自家消費・贈答用の物品は同種品の価格が課税標準。商法に従った販促用はゼロ。"],
+  v:[["khuyến mại","販促（景品）"],["biếu, tặng, cho","贈答・贈与"],["tiêu dùng nội bộ","自家消費（社内使用）"],["hàng cùng loại","同種品"]]},
+ {t:"vat",p:"Bán hàng trả góp: giá bán trả một lần chưa có thuế GTGT 50 triệu đồng, tổng tiền trả góp 56 triệu đồng (gồm lãi trả góp). Giá tính thuế GTGT là?",pj:"割賦販売：一括払いのVAT抜き価格5,000万ドン、割賦総額5,600万ドン（割賦利息込み）。VATの課税標準は？",
+  o:[["56 triệu đồng","5,600万ドン"],["50 triệu đồng","5,000万ドン"],["6 triệu đồng","600万ドン"],["53 triệu đồng","5,300万ドン"]],a:1,
+  h:["Lãi trả góp không chịu VAT trong giá tính thuế.","割賦利息は課税標準に含めない。"],
+  e:["Hàng bán theo phương thức trả góp, trả chậm: giá tính thuế là giá bán trả một lần chưa có thuế GTGT, không bao gồm lãi trả góp, lãi trả chậm.","割賦・延払販売の課税標準は、一括払いのVAT抜き価格。割賦・延払利息は含めない。"],
+  v:[["trả góp","割賦（分割払い）"],["trả chậm","延払い"],["lãi trả góp","割賦利息"],["giá bán trả một lần","一括払い価格"]]},
+ {t:"vat",p:"Hoạt động xây dựng, lắp đặt không bao thầu nguyên vật liệu, máy móc, thiết bị có giá tính thuế GTGT là?",pj:"資材・機械・設備を請け負わない建設・据付工事のVAT課税標準は？",
+  o:[["Toàn bộ giá trị công trình, kể cả nguyên vật liệu","資材を含む工事全体の価額"],["Giá trị xây dựng, lắp đặt không bao gồm giá trị nguyên vật liệu và máy móc, thiết bị","資材・機械設備を除いた建設・据付の価額"],["Chỉ tiền công nhân công","人件費のみ"],["Giá trị nguyên vật liệu","資材の価額"]],a:1,
+  h:["Không bao thầu = chủ đầu tư tự cung cấp vật tư.","請け負わない＝施主が資材を支給する。"],
+  e:["Xây dựng, lắp đặt: giá tính thuế là giá trị công trình, hạng mục hoặc phần việc bàn giao chưa có VAT; nếu không bao thầu nguyên vật liệu, máy móc, thiết bị thì không bao gồm giá trị các khoản đó.","建設・据付の課税標準は、引き渡した工事・部分のVAT抜き価額。資材・機械設備を請け負わない場合はそれらを含めない。"],
+  v:[["xây dựng, lắp đặt","建設・据付"],["bao thầu nguyên vật liệu","資材込みで請け負う"],["hạng mục công trình","工事項目"],["bàn giao","引き渡す"]]},
+ {t:"vat",p:"Hoạt động đại lý bán hàng đúng giá hưởng hoa hồng có giá tính thuế GTGT là?",pj:"定価販売で手数料を得る販売代理業のVAT課税標準は？",
+  o:[["Toàn bộ giá trị hàng hóa bán ra","販売した商品の全額"],["Tiền hoa hồng thu được chưa có thuế GTGT","受け取った手数料（VAT抜き）"],["Giá trị hàng tồn kho của đại lý","代理店の在庫額"],["Không chịu VAT","VATの対象外"]],a:1,
+  h:["Đại lý chỉ cung cấp dịch vụ bán hàng.","代理店は販売サービスを提供しているだけ。"],
+  e:["Hoạt động đại lý, môi giới mua bán hàng hóa và dịch vụ hưởng hoa hồng: giá tính thuế là tiền hoa hồng thu được chưa có thuế GTGT.","手数料を得る売買代理・仲介の課税標準は、受け取った手数料（VAT抜き）。"],
+  v:[["đại lý","代理店、代理"],["môi giới","仲介"],["hoa hồng","手数料（コミッション）"]]},
+ {t:"vat",p:"Hóa đơn chỉ ghi giá thanh toán đã có thuế GTGT là 220, thuế suất 10%. Giá tính thuế GTGT là?",pj:"請求書にVAT込みの支払価格220だけが記載されている（税率10%）。VATの課税標準は？",
+  o:[["220",""],["198",""],["200",""],["242",""]],a:2,
+  h:["Giá chưa thuế = giá thanh toán ÷ (1 + thuế suất).","税抜価格＝支払価格÷(1＋税率)。"],
+  e:["Giá chưa có thuế GTGT = giá thanh toán ÷ (1 + thuế suất) = 220 ÷ 1,1 = 200. (220 × 90% = 198 là sai.)","VAT抜き価格＝支払価格÷(1＋税率)＝220÷1.1＝200。（220×90%＝198は誤り。）"],
+  v:[["giá thanh toán","支払価格（税込）"],["giá chưa có thuế","税抜価格"],["công thức","式"]]},
+ {t:"vat",p:"Thời điểm xác định thuế GTGT đối với bán hàng hóa là khi nào?",pj:"物品販売のVATの納税義務発生時点はいつか。",
+  o:[["Khi thu được tiền","代金を受け取ったとき"],["Khi chuyển giao quyền sở hữu hoặc quyền sử dụng hàng hóa cho người mua, không phân biệt đã thu tiền hay chưa","代金受領の有無にかかわらず、所有権または使用権を買い手に移転したとき"],["Khi ký hợp đồng","契約締結時"],["Cuối tháng phát sinh doanh thu","売上が発生した月の末日"]],a:1,
+  h:["Dịch vụ: khi hoàn thành hoặc khi lập hóa đơn.","サービスは完了時または請求書発行時。"],
+  e:["Bán hàng hóa: thời điểm chuyển giao quyền sở hữu hoặc quyền sử dụng cho người mua, không phân biệt đã thu tiền. Cung ứng dịch vụ: thời điểm hoàn thành hoặc thời điểm lập hóa đơn, không phân biệt đã thu tiền.","物品販売は所有権・使用権の移転時、サービス提供は完了時または請求書発行時。いずれも代金受領の有無を問わない。"],
+  v:[["thời điểm xác định thuế","納税義務の発生時点"],["chuyển giao quyền sở hữu","所有権の移転"],["lập hóa đơn","請求書を発行する"]]},
+ {t:"vat",p:"Doanh nghiệp nộp VAT theo phương pháp trực tiếp trên doanh thu, hoạt động phân phối, cung cấp hàng hóa, doanh thu trong kỳ 2.000. Thuế GTGT phải nộp là?",pj:"売上直接法でVATを納める企業。物品の流通・供給事業で当期売上2,000。納付すべきVATは？",
+  o:[["20",""],["40",""],["60",""],["100",""]],a:0,
+  h:["Phân phối hàng hóa 1%; dịch vụ 5%; sản xuất, vận tải 3%; khác 2%.","物品流通1%、サービス5%、製造・運送3%、その他2%。"],
+  e:["Thuế GTGT = tỷ lệ % × doanh thu. Tỷ lệ: phân phối, cung cấp hàng hóa 1%; dịch vụ, xây dựng không bao thầu NVL 5%; sản xuất, vận tải, dịch vụ gắn với hàng hóa, xây dựng có bao thầu NVL 3%; khác 2%. → 2.000 × 1% = 20.","VAT＝率×売上。率：物品の流通・供給1%、サービス・資材なし建設5%、製造・運送・物品付きサービス・資材込み建設3%、その他2%。→2,000×1%＝20。"],
+  v:[["phân phối, cung cấp hàng hóa","物品の流通・供給"],["tỷ lệ % trên doanh thu","売上に対する率"],["hoạt động kinh doanh khác","その他の事業"]]},
+ {t:"vat",p:"Hàng hóa nào sau đây thuộc đối tượng KHÔNG chịu thuế GTGT?",pj:"次のうちVAT非課税の対象はどれか。",
+  o:[["Phần mềm máy tính","コンピュータソフトウェア"],["Ô tô chở người","乗用車"],["Dịch vụ khách sạn","ホテルサービス"],["Điện thoại di động","携帯電話"]],a:0,
+  h:["Thuộc nhóm chuyển giao công nghệ, quyền sở hữu trí tuệ.","技術移転・知的財産権のグループ。"],
+  e:["Không chịu thuế GTGT gồm (ví dụ): chuyển quyền sử dụng đất; chuyển giao công nghệ, chuyển nhượng quyền sở hữu trí tuệ, phần mềm máy tính; hàng chuyển khẩu, quá cảnh, tạm nhập tái xuất; vàng thỏi chưa chế tác ở khâu nhập khẩu… Cơ sở kinh doanh hàng không chịu thuế không được khấu trừ, hoàn VAT đầu vào.","非課税の例：土地使用権の移転、技術移転・知的財産権の譲渡・ソフトウェア、中継・通過・一時輸入再輸出品、未加工の金地金（輸入段階）など。非課税品を扱う事業所は仕入VATを控除・還付できない。"],
+  v:[["phần mềm máy tính","コンピュータソフトウェア"],["chuyển giao công nghệ","技術移転"],["chuyển quyền sử dụng đất","土地使用権の移転"],["vàng dạng thỏi, miếng","金の延べ板・地金"]]},
+ {t:"vat",p:"Hộ, cá nhân kinh doanh có doanh thu hằng năm từ bao nhiêu trở xuống thì hàng hóa, dịch vụ không chịu thuế GTGT (theo tài liệu ôn thi, trước ngày 01/01/2026)?",pj:"個人事業世帯・個人事業主の年間売上がいくら以下ならVAT非課税か（受験テキスト、2026年1月1日より前）。",
+  o:[["50 triệu đồng","5,000万ドン"],["100 triệu đồng","1億ドン"],["200 triệu đồng","2億ドン"],["500 triệu đồng","5億ドン"]],a:1,
+  h:["Từ 01/01/2026 mức này được nâng lên.","2026年1月1日からこの額は引き上げられた。"],
+  e:["Hàng hóa, dịch vụ của hộ, cá nhân kinh doanh có doanh thu hằng năm từ 100 triệu đồng trở xuống không chịu thuế GTGT; từ 01/01/2026 nâng lên 200 triệu đồng.","年間売上1億ドン以下の個人事業世帯・個人事業主の物品・サービスはVAT非課税。2026年1月1日から2億ドンに引き上げ。"],
+  v:[["hộ kinh doanh","個人事業世帯"],["thu nhập thấp","低所得"],["từ … trở xuống","〜以下"]]},
+ {t:"vat",p:"Cơ sở kinh doanh có hàng hóa xuất khẩu được hoàn thuế GTGT theo tháng, quý khi số thuế GTGT đầu vào chưa được khấu trừ hết từ bao nhiêu trở lên?",pj:"輸出品のある事業所が月・四半期ごとにVATの還付を受けられるのは、控除しきれない仕入VATがいくら以上のときか。",
+  o:[["100 triệu đồng","1億ドン"],["200 triệu đồng","2億ドン"],["300 triệu đồng","3億ドン"],["500 triệu đồng","5億ドン"]],a:2,
+  h:["Không áp dụng cho hàng nhập khẩu sau đó xuất khẩu.","輸入後に再輸出する物品には適用されない。"],
+  e:["Cơ sở kinh doanh trong tháng, quý có hàng hóa, dịch vụ xuất khẩu nếu có số thuế GTGT đầu vào chưa khấu trừ hết từ 300 triệu đồng trở lên thì được hoàn thuế theo tháng, quý (trừ hàng nhập khẩu sau đó xuất khẩu). Số hoàn không vượt quá 10% doanh thu xuất khẩu của kỳ hoàn thuế.","輸出のある事業所は、控除しきれない仕入VATが3億ドン以上なら月・四半期ごとに還付を受けられる（輸入後の再輸出品を除く）。還付額は還付期間の輸出売上の10%が上限。"],
+  v:[["hoàn thuế GTGT","VATの還付"],["chưa được khấu trừ hết","控除しきれない"],["kỳ hoàn thuế","還付期間"]]},
+ {t:"vat",p:"Số thuế GTGT được hoàn của hàng hóa, dịch vụ xuất khẩu tối đa không vượt quá bao nhiêu?",pj:"輸出品・サービスについて還付されるVATの上限は？",
+  o:[["5% doanh thu xuất khẩu của kỳ hoàn thuế","還付期間の輸出売上の5%"],["10% doanh thu xuất khẩu của kỳ hoàn thuế","還付期間の輸出売上の10%"],["Toàn bộ số thuế đầu vào","仕入VATの全額"],["300 triệu đồng mỗi kỳ","1期あたり3億ドン"]],a:1,
+  h:["Phần vượt được chuyển sang kỳ sau.","超過分は翌期に繰り越せる。"],
+  e:["Số thuế GTGT được hoàn của hàng hóa, dịch vụ xuất khẩu không vượt quá 10% doanh thu xuất khẩu của kỳ hoàn thuế; phần chưa được hoàn do vượt 10% được khấu trừ vào kỳ tiếp theo.","輸出の還付VATは還付期間の輸出売上の10%が上限。10%超で還付されなかった分は翌期に控除できる。"],
+  v:[["doanh thu xuất khẩu","輸出売上"],["không vượt quá","〜を超えない"],["kỳ tiếp theo","翌期"]]},
+ {t:"vat",p:"Dự án đầu tư mới của cơ sở kinh doanh nộp VAT theo phương pháp khấu trừ, đang trong giai đoạn đầu tư, có số VAT đầu vào chưa khấu trừ hết (sau khi bù trừ) từ bao nhiêu thì được hoàn thuế?",pj:"控除法でVATを納める事業所の新規投資プロジェクト（投資段階）で、控除しきれない仕入VAT（相殺後）がいくら以上なら還付を受けられるか。",
+  o:[["100 triệu đồng","1億ドン"],["300 triệu đồng","3億ドン"],["1 tỷ đồng","10億ドン"],["Không được hoàn","還付されない"]],a:1,
+  h:["Trước hết phải bù trừ với VAT phải nộp của hoạt động đang thực hiện.","まず既存事業の納付VATと相殺する。"],
+  e:["Dự án đầu tư đang trong giai đoạn đầu tư: bù trừ VAT đầu vào với VAT phải nộp của hoạt động SXKD hiện có; sau khi bù trừ nếu còn từ 300 triệu đồng trở lên thì được hoàn. Một số dự án không được hoàn (chưa góp đủ vốn điều lệ, khai thác khoáng sản…).","投資段階のプロジェクト：仕入VATを既存事業の納付VATと相殺し、残りが3億ドン以上なら還付。定款資本の払込不足や鉱物採掘のプロジェクトなどは還付されない。"],
+  v:[["giai đoạn đầu tư","投資段階"],["bù trừ","相殺する"],["dự án đầu tư mở rộng","拡張投資プロジェクト"]]},
+
+ /* ---------- 特別消費税 ---------- */
+ {t:"sct",p:"Hàng hóa nào sau đây KHÔNG thuộc đối tượng chịu thuế TTĐB?",pj:"次のうち特別消費税の課税対象でないものはどれか。",
+  o:[["Ô tô dưới 24 chỗ ngồi","24人乗り未満の自動車"],["Xe mô tô có dung tích xi lanh trên 125 cm³","排気量125ccを超える二輪車"],["Điều hòa nhiệt độ công suất từ 90.000 BTU trở xuống","能力9万BTU以下のエアコン"],["Điện thoại di động","携帯電話"]],a:3,
+  h:["Có 10 nhóm hàng hóa chịu thuế TTĐB.","特別消費税の課税物品は10グループ。"],
+  e:["Hàng hóa chịu thuế TTĐB (10 nhóm): thuốc lá; rượu; bia; ô tô dưới 24 chỗ; mô tô trên 125 cm³; tàu bay, du thuyền dân dụng; xăng các loại; điều hòa từ 90.000 BTU trở xuống; bài lá; vàng mã, hàng mã.","課税物品（10グループ）：たばこ、酒、ビール、24人乗り未満の自動車、125cc超の二輪車、民生用の航空機・ヨット、ガソリン、9万BTU以下のエアコン、トランプ、紙銭・紙製の副葬品。"],
+  v:[["xì gà, thuốc lá điếu","葉巻、紙巻たばこ"],["dung tích xi lanh","排気量"],["du thuyền","ヨット"],["bài lá","トランプ"],["vàng mã","紙銭（祭祀用）"]]},
+ {t:"sct",p:"Dịch vụ nào sau đây thuộc đối tượng chịu thuế TTĐB?",pj:"次のうち特別消費税の課税対象となるサービスはどれか。",
+  o:[["Dịch vụ khách sạn","ホテル"],["Kinh doanh gôn (bán thẻ hội viên, vé chơi gôn)","ゴルフ事業（会員権・プレー券の販売）"],["Dịch vụ vận tải hàng không","航空運送"],["Dịch vụ ngân hàng","銀行サービス"]],a:1,
+  h:["Dịch vụ \"giải trí đặc biệt\".","特別な娯楽サービス。"],
+  e:["Dịch vụ chịu thuế TTĐB: kinh doanh vũ trường; mát xa, ka-ra-ô-kê; ca-si-nô, trò chơi điện tử có thưởng; đặt cược; gôn (thẻ hội viên, vé chơi gôn); xổ số.","課税サービス：ダンスホール、マッサージ・カラオケ、カジノ・景品付き電子ゲーム、賭博、ゴルフ（会員権・プレー券）、宝くじ。"],
+  v:[["vũ trường","ダンスホール（ディスコ）"],["ca-si-nô","カジノ"],["đặt cược","賭博（ベッティング）"],["xổ số","宝くじ"],["thẻ hội viên","会員権"]]},
+ {t:"sct",p:"Cơ sở sản xuất bia trực tiếp xuất khẩu bia ra nước ngoài (có đủ hồ sơ chứng minh). Lô bia này có chịu thuế TTĐB không?",pj:"ビール製造所がビールを直接国外に輸出した（証明書類は揃っている）。このビールに特別消費税はかかるか。",
+  o:[["Có, chịu thuế suất thông thường","かかる（通常税率）"],["Không thuộc diện chịu thuế TTĐB","特別消費税の課税対象外"],["Chịu thuế suất 50%","税率50%で課税"],["Chịu thuế nhưng được hoàn ngay","課税されるが即時還付"]],a:1,
+  h:["Thuế TTĐB nhằm điều tiết tiêu dùng trong nước.","特別消費税は国内消費を調整するための税。"],
+  e:["Hàng hóa do cơ sở sản xuất, gia công trực tiếp xuất khẩu hoặc bán, ủy thác cho cơ sở khác để xuất khẩu không thuộc diện chịu thuế TTĐB (trừ ô tô dưới 24 chỗ bán cho doanh nghiệp chế xuất). Phải có hồ sơ chứng minh thực tế xuất khẩu.","製造・加工事業所が直接輸出する、または他の事業所に輸出用として販売・委託する物品は課税対象外（輸出加工企業への24人乗り未満の自動車の販売を除く）。実際の輸出を証明する書類が必要。"],
+  v:[["trực tiếp xuất khẩu","直接輸出する"],["ủy thác xuất khẩu","輸出を委託する"],["doanh nghiệp chế xuất","輸出加工企業"],["hồ sơ chứng minh","証明書類"]]},
+ {t:"sct",p:"Cơ sở kinh doanh xuất khẩu mua hàng chịu thuế TTĐB của cơ sở sản xuất để xuất khẩu nhưng KHÔNG xuất khẩu mà bán trong nước. Ai là người nộp thuế TTĐB?",pj:"輸出事業者が、特別消費税の課税品を輸出用として製造所から仕入れたが、輸出せず国内で販売した。特別消費税の納税者は誰か。",
+  o:[["Cơ sở sản xuất","製造所"],["Cơ sở kinh doanh xuất khẩu","輸出事業者"],["Người tiêu dùng cuối cùng","最終消費者"],["Không ai, vì đã mua để xuất khẩu","誰も納めない（輸出用に仕入れたため）"]],a:1,
+  h:["Người thay đổi mục đích sử dụng hàng hóa phải kê khai.","物品の用途を変えた者が申告する。"],
+  e:["Cơ sở kinh doanh xuất khẩu mua hàng chịu thuế TTĐB để xuất khẩu nhưng không xuất khẩu mà tiêu thụ trong nước thì cơ sở kinh doanh xuất khẩu là người nộp thuế TTĐB và phải kê khai, nộp đủ khi bán hàng.","輸出用に仕入れた課税品を国内で販売した場合は、輸出事業者が納税者となり、販売時に申告・納付する。"],
+  v:[["cơ sở kinh doanh xuất khẩu","輸出事業者"],["tiêu thụ trong nước","国内で販売する"],["kê khai và nộp","申告・納付する"]]},
+ {t:"sct",p:"Cơ sở sản xuất bán hàng chịu thuế TTĐB qua đại lý bán đúng giá do cơ sở quy định, đại lý chỉ hưởng hoa hồng. Giá làm căn cứ tính thuế TTĐB là?",pj:"製造所が特別消費税の課税品を、自社が定めた価格で販売する代理店（手数料のみ受領）を通じて売る。特別消費税の課税標準の基になる価格は？",
+  o:[["Giá cơ sở sản xuất quy định, chưa trừ hoa hồng","製造所が定めた価格（手数料を差し引く前）"],["Giá sau khi trừ hoa hồng","手数料を差し引いた後の価格"],["Tiền hoa hồng của đại lý","代理店の手数料"],["Giá vốn sản xuất","製造原価"]],a:0,
+  h:["Hoa hồng là chi phí bán hàng của cơ sở sản xuất.","手数料は製造所の販売費。"],
+  e:["Bán qua đại lý bán đúng giá, hưởng hoa hồng: giá làm căn cứ tính thuế TTĐB là giá do cơ sở sản xuất, nhập khẩu quy định chưa trừ hoa hồng. Bán qua cơ sở hạch toán phụ thuộc: giá do cơ sở phụ thuộc bán ra.","定価販売・手数料受領の代理店経由：製造・輸入事業所が定めた価格（手数料控除前）が基準。従属会計の支店経由：支店の販売価格が基準。"],
+  v:[["đại lý bán đúng giá","定価販売の代理店"],["chưa trừ hoa hồng","手数料控除前"],["cơ sở hạch toán phụ thuộc","従属会計の事業所（支店）"]]},
+ {t:"sct",p:"Đối với hàng hóa chịu thuế TTĐB dùng để biếu, tặng, tiêu dùng nội bộ, khuyến mại, giá tính thuế TTĐB là?",pj:"特別消費税の課税品を贈答・自家消費・販促に使った場合の課税標準は？",
+  o:[["Bằng không (0)","ゼロ"],["Giá tính thuế TTĐB của hàng hóa cùng loại hoặc tương đương tại thời điểm phát sinh","発生時点の同種・同等品の特別消費税課税価格"],["Giá vốn","原価"],["50% giá bán","販売価格の50%"]],a:1,
+  h:["Khác với VAT (hàng khuyến mại có giá tính VAT bằng 0).","VAT（販促品はゼロ）とは異なる。"],
+  e:["Hàng hóa, dịch vụ dùng để trao đổi, tiêu dùng nội bộ, biếu, tặng, cho, khuyến mại: giá tính thuế TTĐB là giá của hàng cùng loại hoặc tương đương tại thời điểm phát sinh. Lưu ý VAT của hàng khuyến mại có giá tính thuế bằng 0.","交換・自家消費・贈答・販促用の物品の特別消費税は、発生時点の同種・同等品の価格で課税。VATでは販促品の課税標準はゼロである点と区別する。"],
+  v:[["tương đương","同等の"],["thời điểm phát sinh","発生時点"],["trao đổi","交換"]]},
+
+ /* ---------- 輸出入税 ---------- */
+ {t:"xnk",p:"Trường hợp nào sau đây KHÔNG thuộc đối tượng chịu thuế xuất khẩu, thuế nhập khẩu?",pj:"次のうち輸出入税の課税対象とならないものはどれか。",
+  o:[["Hàng hóa nhập khẩu qua cửa khẩu biên giới Việt Nam","ベトナムの国境ゲートから輸入する物品"],["Hàng hóa nhập khẩu từ khu phi thuế quan vào thị trường trong nước","非関税区域から国内市場に輸入する物品"],["Hàng hóa quá cảnh, chuyển khẩu, trung chuyển","通過・中継・積替えの物品"],["Hàng hóa xuất nhập khẩu tại chỗ","その場輸出入の物品"]],a:2,
+  h:["Hàng chỉ đi qua lãnh thổ Việt Nam.","ベトナム領域を通過するだけの物品。"],
+  e:["Không chịu thuế XNK: hàng quá cảnh, chuyển khẩu, trung chuyển; hàng viện trợ nhân đạo, viện trợ không hoàn lại; hàng xuất khẩu từ khu phi thuế quan ra nước ngoài… Chịu thuế: hàng qua cửa khẩu, biên giới; hàng giữa nội địa và khu phi thuế quan; xuất nhập khẩu tại chỗ.","非課税：通過・中継・積替え品、人道援助・無償援助品、非関税区域から国外への輸出品など。課税：国境ゲート経由の物品、国内と非関税区域の間の物品、その場輸出入。"],
+  v:[["quá cảnh, chuyển khẩu, trung chuyển","通過、中継、積替え"],["khu phi thuế quan","非関税区域"],["viện trợ nhân đạo","人道援助"],["xuất nhập khẩu tại chỗ","その場輸出入"]]},
+ {t:"xnk",p:"Trị giá hải quan (trị giá tính thuế) của hàng hóa XUẤT KHẨU được xác định như thế nào?",pj:"輸出品の税関価格（課税価格）はどう決めるか。",
+  o:[["Giá bán tính đến cửa khẩu xuất, không bao gồm phí bảo hiểm và phí vận tải quốc tế","輸出ゲートまでの販売価格（国際保険料・国際運賃を含まない）"],["Giá bán bao gồm cả phí vận tải và bảo hiểm quốc tế","国際運賃・保険料を含む販売価格"],["Giá thành sản xuất","製造原価"],["Giá thị trường tại nước nhập khẩu","輸入国での市場価格"]],a:0,
+  h:["Tương tự điều kiện FOB.","FOB条件に近い。"],
+  e:["Trị giá hải quan hàng xuất khẩu là giá bán tính đến cửa khẩu xuất, không bao gồm phí bảo hiểm quốc tế và phí vận tải quốc tế. Hàng nhập khẩu: giá thực tế phải trả tính đến cửa khẩu nhập đầu tiên.","輸出品の税関価格は輸出ゲートまでの販売価格で、国際保険料・国際運賃を含まない。輸入品は最初の輸入ゲートまでの実際の支払価格。"],
+  v:[["trị giá hải quan","税関価格（関税評価額）"],["cửa khẩu xuất","輸出ゲート"],["phí vận tải quốc tế","国際運賃"],["phí bảo hiểm quốc tế","国際保険料"]]},
+ {t:"xnk",p:"Đối với hàng nhập khẩu bằng đường biển, \"cửa khẩu nhập đầu tiên\" để xác định trị giá hải quan là?",pj:"海上輸送の輸入品で、税関価格を決める「最初の輸入ゲート」はどこか。",
+  o:[["Cảng xếp hàng ở nước xuất khẩu","輸出国の積込港"],["Cảng dỡ hàng ghi trên vận đơn","船荷証券に記載された荷揚港"],["Kho của người nhập khẩu","輸入者の倉庫"],["Cửa khẩu biên giới đường bộ gần nhất","最寄りの陸上国境ゲート"]],a:1,
+  h:["Trị giá nhập khẩu gần với điều kiện CIF.","輸入の課税価格はCIF条件に近い。"],
+  e:["Trị giá hải quan hàng nhập khẩu là giá thực tế phải trả tính đến cửa khẩu nhập đầu tiên: đường biển, hàng không – cảng dỡ hàng ghi trên vận đơn; đường sắt – ga liên vận quốc tế ở biên giới; đường bộ, đường sông – cửa khẩu biên giới nơi hàng vào lãnh thổ.","輸入品の税関価格は最初の輸入ゲートまでの実際の支払価格。海上・航空は船荷証券（運送状）記載の荷揚港、鉄道は国境の国際連絡駅、陸上・河川は物品が入国する国境ゲート。"],
+  v:[["cửa khẩu nhập đầu tiên","最初の輸入ゲート"],["vận đơn","船荷証券（B/L）"],["cảng dỡ hàng","荷揚港"]]},
+ {t:"xnk",p:"Thời điểm tính thuế xuất khẩu, thuế nhập khẩu là khi nào?",pj:"輸出入税の課税時点はいつか。",
+  o:[["Ngày ký hợp đồng ngoại thương","貿易契約の締結日"],["Thời điểm đăng ký tờ khai hải quan","税関申告書の登録時点"],["Ngày hàng về đến kho","物品が倉庫に到着した日"],["Ngày thanh toán cho người bán","売主への支払日"]],a:1,
+  h:["Gắn với thủ tục hải quan.","税関手続きと結びつく。"],
+  e:["Thời điểm tính thuế XNK là thời điểm đăng ký tờ khai hải quan. Nếu hàng thay đổi đối tượng không chịu thuế, miễn thuế… thì thời điểm tính thuế là thời điểm đăng ký tờ khai hải quan mới.","輸出入税の課税時点は税関申告書の登録時点。非課税・免税の対象などが変わった場合は、新たな申告書の登録時点。"],
+  v:[["tờ khai hải quan","税関申告書"],["đăng ký","登録する"],["thời điểm tính thuế","課税時点"]]},
+ {t:"xnk",p:"Tỷ giá dùng để xác định trị giá tính thuế XNK là tỷ giá nào?",pj:"輸出入税の課税価格を決める為替レートはどれか。",
+  o:[["Tỷ giá trung tâm của Ngân hàng Nhà nước ngày đăng ký tờ khai","申告書登録日の国家銀行中心レート"],["Tỷ giá mua chuyển khoản của Hội sở chính Vietcombank cuối ngày thứ năm tuần trước liền kề","直前週の木曜終値時点のベトコムバンク本店の振込買いレート"],["Tỷ giá bán tiền mặt của ngân hàng nơi mở tờ khai","申告した銀行の現金売りレート"],["Tỷ giá ghi trên hợp đồng","契約書記載のレート"]],a:1,
+  h:["Tỷ giá này dùng cho các tờ khai đăng ký trong tuần.","そのレートを当該週に登録する申告書に使う。"],
+  e:["Tỷ giá tính thuế là tỷ giá ngoại tệ mua vào theo hình thức chuyển khoản của Hội sở chính Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank) tại thời điểm cuối ngày thứ năm tuần trước liền kề (hoặc ngày làm việc liền trước nếu thứ năm là ngày nghỉ); áp dụng cho tờ khai đăng ký trong tuần.","課税レートは、直前週の木曜（休日なら前営業日）終値時点のベトコムバンク本店の振込による外貨買いレート。当該週に登録する申告書に適用する。"],
+  v:[["tỷ giá","為替レート"],["mua vào theo hình thức chuyển khoản","振込による買いレート"],["Ngân hàng TMCP Ngoại thương Việt Nam","ベトナム外商銀行（ベトコムバンク）"],["ngày thứ năm","木曜日"]]},
+ {t:"xnk",p:"Thuế suất thuế nhập khẩu ưu đãi đặc biệt áp dụng cho hàng hóa có xuất xứ từ đâu?",pj:"特別優遇輸入税率が適用されるのは、どこを原産地とする物品か。",
+  o:[["Từ nước thực hiện đối xử tối huệ quốc (MFN) với Việt Nam","ベトナムと最恵国待遇（MFN）を実施する国"],["Từ nước có thỏa thuận ưu đãi đặc biệt về thuế nhập khẩu với Việt Nam (FTA)","ベトナムと輸入税の特別優遇協定（FTA）がある国"],["Từ mọi quốc gia","すべての国"],["Từ nước không có quan hệ thương mại với Việt Nam","ベトナムと通商関係のない国"]],a:1,
+  h:["Có 3 loại thuế suất: ưu đãi, ưu đãi đặc biệt, thông thường.","税率は3種類：優遇、特別優遇、通常。"],
+  e:["Thuế suất ưu đãi: hàng có xuất xứ từ nước thực hiện đối xử tối huệ quốc (MFN). Thuế suất ưu đãi đặc biệt: hàng có xuất xứ từ nước có thỏa thuận ưu đãi đặc biệt (FTA). Thuế suất thông thường: các trường hợp còn lại.","優遇税率：最恵国待遇（MFN）国の原産品。特別優遇税率：特別優遇協定（FTA）国の原産品。通常税率：それ以外。"],
+  v:[["thuế suất ưu đãi / ưu đãi đặc biệt / thông thường","優遇／特別優遇／通常税率"],["xuất xứ","原産地"],["đối xử tối huệ quốc","最恵国待遇"]]},
+ {t:"xnk",p:"Điều kiện áp dụng thuế chống bán phá giá là gì?",pj:"アンチダンピング税を適用する条件は？",
+  o:[["Hàng nhập khẩu có giá thấp hơn hàng trong nước","輸入品が国産品より安い"],["Hàng nhập khẩu bán phá giá (xác định được biên độ) và gây ra hoặc đe dọa gây thiệt hại đáng kể cho ngành sản xuất trong nước","輸入品がダンピング販売され（マージンが特定でき）、国内産業に重大な損害を与える、またはそのおそれがある"],["Nước xuất khẩu không phải thành viên WTO","輸出国がWTO加盟国でない"],["Hàng nhập khẩu vượt hạn ngạch","輸入品が割当量を超える"]],a:1,
+  h:["Phải có điều tra và kết luận điều tra.","調査と調査結論が必要。"],
+  e:["Điều kiện: hàng nhập khẩu bán phá giá tại Việt Nam với biên độ được xác định cụ thể; và việc bán phá giá gây ra hoặc đe dọa gây thiệt hại đáng kể cho ngành sản xuất trong nước (hoặc ngăn cản hình thành ngành). Chỉ áp dụng ở mức cần thiết, sau khi điều tra.","条件：輸入品がベトナムでダンピング販売され、マージンが具体的に特定できること。そのダンピングが国内産業に重大な損害を与える（おそれがある、または産業の形成を妨げる）こと。必要な範囲で、調査を経て適用する。"],
+  v:[["thuế chống bán phá giá","アンチダンピング税"],["biên độ bán phá giá","ダンピングマージン"],["ngành sản xuất trong nước","国内産業"],["thuế chống trợ cấp / thuế tự vệ","相殺関税／セーフガード税"]]},
+ {t:"xnk",p:"Trường hợp nào sau đây được miễn thuế nhập khẩu?",pj:"次のうち輸入税が免除されるのはどれか。",
+  o:[["Nguyên liệu, vật tư, linh kiện nhập khẩu để sản xuất hàng hóa xuất khẩu","輸出品を製造するために輸入する原材料・部品"],["Ô tô nhập khẩu để kinh doanh trong nước","国内販売用に輸入する自動車"],["Rượu nhập khẩu để bán lẻ","小売用に輸入する酒"],["Máy móc nhập khẩu để cho thuê trong nước","国内でリースするために輸入する機械"]],a:0,
+  h:["Khuyến khích sản xuất hàng xuất khẩu.","輸出品の製造を奨励する。"],
+  e:["Được miễn thuế (ví dụ): nguyên liệu, vật tư, linh kiện nhập khẩu để sản xuất hàng xuất khẩu; hàng nhập khẩu để gia công cho nước ngoài; hàng sản xuất tại khu phi thuế quan không dùng nguyên liệu nhập khẩu khi nhập vào nội địa; hàng tạm nhập tái xuất…","免税の例：輸出品製造用の輸入原材料・部品、外国のための加工用の輸入品、輸入原材料を使わない非関税区域の製品の国内搬入、一時輸入再輸出品など。"],
+  v:[["miễn thuế","免税"],["nguyên liệu, vật tư, linh kiện","原材料、資材、部品"],["gia công","加工（委託加工）"],["tạm nhập, tái xuất","一時輸入・再輸出"]]},
+ {t:"xnk",p:"Người nộp thuế đã nộp thuế nhập khẩu nhưng hàng hóa nhập khẩu phải tái xuất. Xử lý thuế như thế nào?",pj:"輸入税を納めたが、輸入品を再輸出することになった。税はどう扱われるか。",
+  o:[["Không được hoàn thuế nhập khẩu và phải nộp thuế xuất khẩu","輸入税は還付されず、輸出税も納める"],["Được hoàn thuế nhập khẩu và không phải nộp thuế xuất khẩu","輸入税が還付され、輸出税も納めなくてよい"],["Được hoàn 50% thuế nhập khẩu","輸入税の50%が還付される"],["Chỉ được khấu trừ vào thuế TNDN","法人所得税から控除できるだけ"]],a:1,
+  h:["Hàng không thực sự tiêu dùng tại Việt Nam.","実際にはベトナムで消費されていない。"],
+  e:["Các trường hợp hoàn thuế XNK gồm: đã nộp thuế nhưng không có hàng hoặc có ít hơn; hàng xuất khẩu phải tái nhập (hoàn thuế XK, không nộp thuế NK); hàng nhập khẩu phải tái xuất (hoàn thuế NK, không nộp thuế XK); hàng nhập để SXKD nhưng đã dùng sản xuất hàng xuất khẩu và đã xuất khẩu…","還付される場合：納税したが物品がない・少ない、輸出品の再輸入（輸出税還付・輸入税不要）、輸入品の再輸出（輸入税還付・輸出税不要）、事業用に輸入して輸出品の製造に使い輸出した場合など。"],
+  v:[["tái xuất / tái nhập","再輸出／再輸入"],["hoàn thuế","還付"],["không phải nộp","納めなくてよい"]]},
+
+ /* ---------- 法人所得税 ---------- */
+ {t:"cit",p:"Theo pháp luật thuế TNDN, doanh nghiệp được trừ mọi khoản chi nếu đáp ứng điều kiện nào sau đây?",pj:"法人所得税法上、企業がすべての支出を損金算入できる条件は？",
+  o:[["Chỉ cần có hóa đơn hợp pháp","適法な請求書があれば足りる"],["Thực tế phát sinh liên quan đến SXKD; có hóa đơn, chứng từ hợp pháp; khoản chi từ 20 triệu đồng trở lên (gồm VAT) phải có chứng từ thanh toán không dùng tiền mặt","事業に関連して実際に発生、適法な請求書・証憑がある、2,000万ドン以上（VAT込み）の支出は非現金決済の証憑がある"],["Được Hội đồng quản trị phê duyệt","取締役会が承認していること"],["Không vượt quá 15% doanh thu","売上の15%を超えないこと"]],a:1,
+  h:["Có 3 điều kiện.","条件は3つ。"],
+  e:["Doanh nghiệp được trừ mọi khoản chi nếu đáp ứng đủ 3 điều kiện: (a) thực tế phát sinh liên quan đến hoạt động SXKD; (b) có đủ hóa đơn, chứng từ hợp pháp; (c) hóa đơn mua hàng hóa, dịch vụ từng lần từ 20 triệu đồng trở lên (giá đã gồm VAT) phải có chứng từ thanh toán không dùng tiền mặt.","3条件を満たせば損金算入できる：①事業に関連して実際に発生、②適法な請求書・証憑が揃っている、③1回2,000万ドン以上（VAT込み）の購入は非現金決済の証憑がある。"],
+  v:[["chi phí được trừ","損金（損金算入できる費用）"],["thực tế phát sinh","実際に発生した"],["hóa đơn, chứng từ hợp pháp","適法な請求書・証憑"],["thanh toán không dùng tiền mặt","非現金決済"]]},
+ {t:"cit",p:"Doanh nghiệp mua hàng hóa trị giá 30 triệu đồng (gồm VAT), đến thời điểm ghi nhận chi phí chưa thanh toán. Khoản chi này có được tính vào chi phí được trừ không?",pj:"企業が3,000万ドン（VAT込み）の商品を購入し、費用計上時点ではまだ支払っていない。この支出は損金算入できるか。",
+  o:[["Không, vì chưa có chứng từ thanh toán","できない（決済証憑がないため）"],["Được tính vào chi phí; nếu khi thanh toán không có chứng từ không dùng tiền mặt thì phải kê khai điều chỉnh giảm chi phí","損金算入できる。ただし支払時に非現金決済の証憑がなければ、費用を減額修正して申告する"],["Chỉ được tính 50%","50%だけ算入できる"],["Được tính sau khi thanh toán xong","支払完了後に算入できる"]],a:1,
+  h:["Chưa thanh toán ≠ thanh toán bằng tiền mặt.","未払いは現金払いとは違う。"],
+  e:["Hóa đơn từ 20 triệu đồng chưa thanh toán tại thời điểm ghi nhận chi phí thì vẫn được tính vào chi phí được trừ; khi thanh toán nếu không có chứng từ thanh toán không dùng tiền mặt thì phải kê khai, điều chỉnh giảm chi phí đối với phần giá trị đó.","2,000万ドン以上の請求書が費用計上時点で未払いでも損金算入できる。支払時に非現金決済の証憑がなければ、その分の費用を減額修正して申告する。"],
+  v:[["ghi nhận chi phí","費用を計上する"],["chưa thanh toán","未払い"],["điều chỉnh giảm chi phí","費用を減額修正する"]]},
+ {t:"cit",p:"Doanh nghiệp (không kinh doanh vận tải, du lịch, khách sạn) mua ô tô 7 chỗ nguyên giá 2 tỷ đồng. Phần khấu hao không được trừ là phần tương ứng với nguyên giá vượt bao nhiêu?",pj:"企業（運送・観光・ホテル業ではない）が取得原価20億ドンの7人乗り乗用車を購入した。損金不算入となるのは、取得原価のいくらを超える部分の減価償却費か。",
+  o:[["1 tỷ đồng","10億ドン"],["1,6 tỷ đồng","16億ドン"],["2 tỷ đồng","20億ドン"],["Không giới hạn","上限なし"]],a:1,
+  h:["Áp dụng cho ô tô chở người từ 9 chỗ trở xuống.","9人乗り以下の乗用車に適用。"],
+  e:["Phần trích khấu hao tương ứng với nguyên giá vượt trên 1,6 tỷ đồng/xe đối với ô tô chở người từ 9 chỗ trở xuống không được trừ (trừ ô tô dùng cho kinh doanh vận tải hành khách, du lịch, khách sạn, làm mẫu và lái thử). Ở đây: phần tương ứng 0,4 tỷ đồng bị loại.","9人乗り以下の乗用車は、取得原価1台16億ドン超の部分に対応する減価償却費が損金不算入（旅客運送・観光・ホテル業用、展示・試乗用を除く）。本問では4億ドン相当分が否認される。"],
+  v:[["khấu hao","減価償却"],["nguyên giá","取得原価"],["ô tô chở người từ 9 chỗ ngồi trở xuống","9人乗り以下の乗用車"],["không được trừ","損金不算入"]]},
+ {t:"cit",p:"Khoản chi trích nộp quỹ hưu trí tự nguyện, mua bảo hiểm nhân thọ cho người lao động được tính vào chi phí được trừ tối đa bao nhiêu?",pj:"労働者のための任意年金基金への拠出・生命保険料は、最大いくらまで損金算入できるか。",
+  o:[["01 triệu đồng/tháng/người","1人月100万ドン"],["03 triệu đồng/tháng/người","1人月300万ドン"],["05 triệu đồng/tháng/người","1人月500万ドン"],["Không giới hạn","上限なし"]],a:1,
+  h:["Phải ghi cụ thể điều kiện hưởng trong hợp đồng, quy chế.","受給条件を契約・規程に明記する必要がある。"],
+  e:["Phần chi vượt 03 triệu đồng/tháng/người để trích nộp quỹ hưu trí tự nguyện, mua bảo hiểm hưu trí tự nguyện, bảo hiểm nhân thọ cho NLĐ không được trừ. Khoản chi phải được ghi cụ thể điều kiện hưởng, mức hưởng trong HĐLĐ, thỏa ước, quy chế.","任意年金基金への拠出・任意年金保険・生命保険料のうち、1人月300万ドンを超える部分は損金不算入。受給条件・金額を労働契約・労働協約・規程に明記する必要がある。"],
+  v:[["quỹ hưu trí tự nguyện","任意年金基金"],["bảo hiểm nhân thọ","生命保険"],["điều kiện hưởng","受給条件"]]},
+ {t:"cit",p:"Khoản nào sau đây KHÔNG được trừ khi xác định thu nhập chịu thuế TNDN?",pj:"次のうち法人所得税の課税所得の計算で損金算入できないものはどれか。",
+  o:[["Tiền lương trả cho người lao động theo HĐLĐ","労働契約に基づく給与"],["Tiền chậm nộp thuế và tiền phạt vi phạm hành chính","税の延滞金と行政違反の罰金"],["Chi phí nguyên vật liệu có hóa đơn hợp pháp","適法な請求書のある材料費"],["Chi phí thuê văn phòng","事務所の賃借料"]],a:1,
+  h:["Gồm cả vi phạm luật giao thông, chế độ kế toán…","交通違反や会計制度違反なども含む。"],
+  e:["Các khoản tiền phạt về vi phạm hành chính (giao thông, đăng ký kinh doanh, kế toán thống kê, pháp luật thuế kể cả tiền chậm nộp thuế…) không được trừ. Thuế TNDN, VAT đầu vào đã được khấu trừ cũng không được trừ.","行政違反の罰金（交通、企業登録、会計統計、税法違反の延滞金を含む）は損金不算入。法人所得税や控除済みの仕入VATも損金不算入。"],
+  v:[["tiền phạt vi phạm hành chính","行政違反の罰金"],["tiền chậm nộp thuế","税の延滞金"],["thu nhập chịu thuế","課税対象所得"]]},
+ {t:"cit",p:"Chi phí mua thẻ hội viên sân gôn, chi phí chơi gôn có được trừ khi tính thuế TNDN không?",pj:"ゴルフ会員権の購入費・プレー費は法人所得税の損金に算入できるか。",
+  o:[["Được trừ toàn bộ","全額算入できる"],["Không được trừ","算入できない"],["Được trừ tối đa 15%","15%まで算入できる"],["Được trừ nếu phục vụ tiếp khách","接待目的なら算入できる"]],a:1,
+  h:["Thuộc danh mục chi không được trừ.","損金不算入のリストに入っている。"],
+  e:["Chi phí mua thẻ hội viên sân gôn, chi phí chơi gôn thuộc các khoản chi không được trừ khi xác định thu nhập chịu thuế TNDN.","ゴルフ会員権の購入費・プレー費は損金不算入の支出に当たる。"],
+  v:[["thẻ hội viên sân gôn","ゴルフ会員権"],["tiếp khách","接待"]]},
+ {t:"cit",p:"Doanh nghiệp nộp VAT theo phương pháp khấu trừ xuất hóa đơn: giá bán 100.000, VAT 10.000, tổng thanh toán 110.000. Doanh thu để tính thu nhập chịu thuế TNDN là?",pj:"控除法でVATを納める企業が請求書を発行：販売価格100,000、VAT 10,000、支払総額110,000。法人所得税の課税所得計算上の売上は？",
+  o:[["110.000",""],["100.000",""],["90.000",""],["10.000",""]],a:1,
+  h:["Doanh thu không bao gồm VAT đầu ra.","売上には売上VATを含めない。"],
+  e:["Doanh thu để tính thu nhập chịu thuế là toàn bộ tiền bán hàng, cung cấp dịch vụ (kể cả trợ giá, phụ thu) không phân biệt đã thu tiền; với DN nộp VAT theo phương pháp khấu trừ là doanh thu chưa bao gồm VAT → 100.000.","課税所得計算上の売上は、代金受領の有無を問わず販売・サービス提供の全額（補助金・付加料金を含む）。控除法のVAT納税者はVAT抜き→100,000。"],
+  v:[["doanh thu để tính thu nhập chịu thuế","課税所得計算上の売上"],["trợ giá, phụ thu, phụ trội","補助金、付加料金、割増金"],["không phân biệt đã thu được tiền","代金受領の有無を問わない"]]},
+ {t:"cit",p:"Thời điểm xác định doanh thu để tính thu nhập chịu thuế TNDN đối với cung ứng dịch vụ là khi nào?",pj:"サービス提供の場合、法人所得税の課税所得計算上の売上計上時点はいつか。",
+  o:[["Khi nhận tiền ứng trước","前受金を受け取ったとき"],["Khi hoàn thành việc cung ứng dịch vụ hoặc hoàn thành từng phần việc cho người mua","サービス提供の完了時、または部分ごとの完了時"],["Khi ký hợp đồng","契約締結時"],["Cuối năm tài chính","事業年度末"]],a:1,
+  h:["Hàng hóa: khi chuyển giao quyền sở hữu, quyền sử dụng.","物品なら所有権・使用権の移転時。"],
+  e:["Thời điểm xác định doanh thu: bán hàng hóa – khi chuyển giao quyền sở hữu, quyền sử dụng; cung ứng dịch vụ – khi hoàn thành việc cung ứng hoặc hoàn thành từng phần; vận tải hàng không – khi hoàn thành dịch vụ vận chuyển.","売上計上時点：物品販売は所有権・使用権の移転時、サービスは提供完了時または部分完了時、航空運送は運送完了時。"],
+  v:[["thời điểm xác định doanh thu","売上計上時点"],["hoàn thành từng phần","部分ごとに完了する"],["vận tải hàng không","航空運送"]]},
+ {t:"cit",p:"Kỳ tính thuế TNDN được xác định như thế nào?",pj:"法人所得税の課税期間はどう決まるか。",
+  o:[["Luôn theo năm dương lịch","常に暦年"],["Theo năm dương lịch; nếu DN áp dụng năm tài chính khác thì theo năm tài chính đó","暦年。企業が異なる事業年度を採用していればその事業年度"],["Theo quý","四半期ごと"],["Do cơ quan thuế ấn định","税務当局が決める"]],a:1,
+  h:["Phù hợp với kỳ kế toán.","会計期間に合わせる。"],
+  e:["Kỳ tính thuế TNDN xác định theo năm dương lịch; trường hợp DN áp dụng năm tài chính khác năm dương lịch thì theo năm tài chính áp dụng. Kỳ đầu tiên và kỳ cuối cùng xác định phù hợp với kỳ kế toán.","課税期間は暦年。暦年と異なる事業年度を採用する企業はその事業年度。最初と最後の期間は会計期間に合わせる。"],
+  v:[["kỳ tính thuế","課税期間"],["năm tài chính","事業年度"],["kỳ kế toán","会計期間"]]},
+ {t:"cit",p:"Lợi nhuận kế toán trước thuế 1.000. Trong chi phí có tiền phạt vi phạm hành chính 50 và khấu hao ô tô vượt mức 1,6 tỷ đồng là 30. Không có thu nhập miễn thuế, không có lỗ chuyển sang. Thuế TNDN phải nộp (thuế suất 20%) là?",pj:"税引前会計利益1,000。費用に行政罰金50と、16億ドン超の乗用車の減価償却費30が含まれる。非課税所得・繰越欠損金はない。法人所得税（税率20%）は？",
+  o:[["200",""],["216",""],["206",""],["184",""]],a:1,
+  h:["Cộng lại các khoản chi không được trừ.","損金不算入の費用を加算する。"],
+  e:["Thu nhập tính thuế = 1.000 + 50 + 30 = 1.080; thuế TNDN = 1.080 × 20% = 216.","課税所得＝1,000＋50＋30＝1,080、法人所得税＝1,080×20%＝216。"],
+  v:[["lợi nhuận kế toán trước thuế","税引前会計利益"],["cộng lại","加算する"],["thu nhập tính thuế","課税所得"]]},
+ {t:"cit",p:"Thu nhập tính thuế TNDN được xác định theo công thức nào?",pj:"法人所得税の課税所得はどの式で計算するか。",
+  o:[["Doanh thu − chi phí được trừ","売上−損金"],["Thu nhập chịu thuế − thu nhập được miễn thuế − các khoản lỗ được kết chuyển","課税対象所得−非課税所得−繰越欠損金"],["Lợi nhuận kế toán × 20%","会計利益×20%"],["Doanh thu − giá vốn","売上−売上原価"]],a:1,
+  h:["Thu nhập chịu thuế = doanh thu − chi phí được trừ + thu nhập khác.","課税対象所得＝売上−損金＋その他所得。"],
+  e:["Thu nhập tính thuế = thu nhập chịu thuế − thu nhập được miễn thuế − các khoản lỗ được kết chuyển. Thu nhập chịu thuế = doanh thu − chi phí được trừ + các khoản thu nhập khác.","課税所得＝課税対象所得−非課税所得−繰越欠損金。課税対象所得＝売上−損金＋その他の所得。"],
+  v:[["thu nhập được miễn thuế","非課税所得"],["lỗ được kết chuyển","繰越欠損金"],["thu nhập khác","その他の所得"]]},
+ {t:"cit",p:"Khoản nào sau đây thuộc thu nhập khác chịu thuế TNDN?",pj:"次のうち法人所得税の「その他の所得」に当たるものはどれか。",
+  o:[["Doanh thu bán sản phẩm chính","主力製品の売上"],["Thu nhập từ chuyển nhượng bất động sản, chuyển nhượng vốn, tiền bản quyền","不動産譲渡所得、出資持分の譲渡所得、ロイヤルティ"],["Tiền góp vốn của chủ sở hữu","所有者の出資金"],["Khoản vay ngân hàng","銀行借入金"]],a:1,
+  h:["Ngoài hoạt động SXKD chính.","主たる事業以外の所得。"],
+  e:["Thu nhập khác gồm: chuyển nhượng vốn, chứng khoán; chuyển nhượng bất động sản; chuyển nhượng dự án đầu tư; thu nhập từ quyền sở hữu, quyền sử dụng tài sản, bản quyền, chuyển giao công nghệ; chênh lệch tỷ giá… Vốn góp, khoản vay không phải thu nhập.","その他の所得：出資持分・証券の譲渡、不動産の譲渡、投資プロジェクトの譲渡、財産の所有権・使用権・ロイヤルティ・技術移転からの所得、為替差益など。出資金・借入金は所得ではない。"],
+  v:[["chuyển nhượng bất động sản","不動産の譲渡"],["chuyển nhượng vốn","出資持分の譲渡"],["tiền bản quyền","ロイヤルティ（使用料）"],["chênh lệch tỷ giá","為替差損益"]]},
+ {t:"cit",p:"Phần chi phí thuê quản lý đối với hoạt động kinh doanh casino không được trừ khi vượt quá bao nhiêu doanh thu của hoạt động đó?",pj:"カジノ事業の経営委託費は、その事業の売上の何%を超える部分が損金不算入か。",
+  o:[["2%",""],["4%",""],["10%",""],["15%",""]],a:1,
+  h:["Áp dụng cả trò chơi điện tử có thưởng.","景品付き電子ゲームにも適用。"],
+  e:["Phần chi phí thuê quản lý đối với hoạt động kinh doanh trò chơi điện tử có thưởng, kinh doanh casino vượt quá 4% doanh thu của hoạt động đó không được trừ.","景品付き電子ゲーム・カジノ事業の経営委託費のうち、その事業売上の4%を超える部分は損金不算入。"],
+  v:[["chi phí thuê quản lý","経営委託費"],["trò chơi điện tử có thưởng","景品付き電子ゲーム"]]},
+
+ /* ---------- 個人所得税 ---------- */
+ {t:"pit",p:"Thuế TNCN đối với thu nhập từ chuyển nhượng chứng khoán của cá nhân cư trú được tính như thế nào?",pj:"居住者の証券譲渡所得に対する個人所得税はどう計算するか。",
+  o:[["Lãi chuyển nhượng × 20%","譲渡益×20%"],["Giá chuyển nhượng từng lần × 0,1%","1回ごとの譲渡価格×0.1%"],["Giá chuyển nhượng × 2%","譲渡価格×2%"],["Không chịu thuế","非課税"]],a:1,
+  h:["Tính trên giá chuyển nhượng, không phải trên lãi.","譲渡益ではなく譲渡価格に課税。"],
+  e:["Thuế TNCN từ chuyển nhượng chứng khoán = giá chuyển nhượng chứng khoán từng lần × 0,1%. (Cá nhân không cư trú chuyển nhượng vốn: tổng số tiền nhận được × 0,1%.)","証券譲渡の個人所得税＝1回ごとの譲渡価格×0.1%。（非居住者の出資持分譲渡は受領総額×0.1%。）"],
+  v:[["chuyển nhượng chứng khoán","証券の譲渡"],["giá chuyển nhượng","譲渡価格"],["từng lần","1回ごとに"]]},
+ {t:"pit",p:"Thuế TNCN đối với thu nhập từ chuyển nhượng bất động sản được tính như thế nào?",pj:"不動産譲渡所得に対する個人所得税はどう計算するか。",
+  o:[["Giá chuyển nhượng × 2%","譲渡価格×2%"],["Lãi chuyển nhượng × 25%","譲渡益×25%"],["Giá chuyển nhượng × 0,1%","譲渡価格×0.1%"],["Giá chuyển nhượng × 5%","譲渡価格×5%"]],a:0,
+  h:["Cũng áp dụng cho giá cho thuê lại.","転貸価格にも適用。"],
+  e:["Thuế TNCN từ chuyển nhượng bất động sản = 2% trên giá chuyển nhượng hoặc giá cho thuê lại. Thời điểm tính thuế: khi hợp đồng chuyển nhượng có hiệu lực (hoặc khi đăng ký quyền sở hữu nếu bên mua nộp thay).","不動産譲渡の個人所得税＝譲渡価格または転貸価格の2%。課税時点は譲渡契約の発効時（買主が代納する場合は所有権登記時）。"],
+  v:[["chuyển nhượng bất động sản","不動産の譲渡"],["giá cho thuê lại","転貸価格"],["nộp thay","代わりに納める（代納）"]]},
+ {t:"pit",p:"Thu nhập từ chuyển nhượng bất động sản giữa những người nào sau đây được miễn thuế TNCN?",pj:"次の誰と誰の間の不動産譲渡所得が個人所得税を免除されるか。",
+  o:[["Giữa bạn bè thân thiết","親しい友人間"],["Giữa cha đẻ, mẹ đẻ với con đẻ","実父母と実子の間"],["Giữa đồng nghiệp cùng công ty","同じ会社の同僚間"],["Giữa anh em họ","いとこ同士"]],a:1,
+  h:["Quan hệ gia đình theo danh sách luật định.","法定のリストにある親族関係。"],
+  e:["Miễn thuế: chuyển nhượng bất động sản giữa vợ với chồng; cha đẻ, mẹ đẻ với con đẻ; cha nuôi, mẹ nuôi với con nuôi; cha mẹ chồng/vợ với con dâu/rể; ông bà với cháu nội, ngoại; anh chị em ruột với nhau.","免税：夫婦間、実父母と実子、養父母と養子、義父母と嫁・婿、祖父母と孫、兄弟姉妹間の不動産譲渡。"],
+  v:[["miễn thuế","免税"],["cha đẻ, mẹ đẻ, con đẻ","実父、実母、実子"],["anh, chị em ruột","実の兄弟姉妹"],["cháu nội, cháu ngoại","内孫、外孫"]]},
+ {t:"pit",p:"Thu nhập từ thừa kế, quà tặng của cá nhân áp dụng thuế suất bao nhiêu?",pj:"個人の相続・贈与による所得の税率は？",
+  o:[["5%",""],["10%",""],["20%",""],["Biểu lũy tiến 5%–35%","累進5%〜35%"]],a:1,
+  h:["Biểu thuế toàn phần.","比例税率表。"],
+  e:["Thu nhập từ thừa kế, quà tặng áp dụng biểu thuế toàn phần với thuế suất 10%. Thời điểm tính thuế: thừa kế – khi làm thủ tục chuyển quyền sở hữu, quyền sử dụng; quà tặng – khi tổ chức, cá nhân tặng cho (từ nước ngoài: khi nhận được).","相続・贈与の所得は比例税率10%。課税時点：相続は所有権・使用権の移転手続き時、贈与は贈与時（外国からの場合は受領時）。"],
+  v:[["thừa kế","相続"],["quà tặng","贈与"],["biểu thuế toàn phần","比例税率表"]]},
+ {t:"pit",p:"Thu nhập từ đầu tư vốn (cổ tức, lợi tức) của cá nhân KHÔNG cư trú nhận từ tổ chức tại Việt Nam chịu thuế suất bao nhiêu?",pj:"非居住者がベトナムの組織から受け取る投資所得（配当・利息）の税率は？",
+  o:[["0,1%",""],["5%",""],["10%",""],["20%",""]],a:1,
+  h:["Tính trên tổng số tiền nhận được.","受領総額に課税。"],
+  e:["Thuế TNCN đối với thu nhập từ đầu tư vốn của cá nhân không cư trú = tổng số tiền nhận được từ đầu tư vốn vào tổ chức, cá nhân tại Việt Nam × 5%.","非居住者の投資所得の個人所得税＝ベトナムの組織・個人への投資から受け取った総額×5%。"],
+  v:[["đầu tư vốn","資本投資（投資所得）"],["cổ tức, lợi tức","配当、利息"],["cá nhân không cư trú","非居住者"]]},
+ {t:"pit",p:"Phần tiền lương làm thêm giờ được trả cao hơn so với tiền lương làm việc trong giờ có chịu thuế TNCN không?",pj:"時間外労働で通常の賃金より高く支払われた部分に個人所得税はかかるか。",
+  o:[["Chịu thuế toàn bộ","全額課税"],["Được miễn thuế","免税"],["Chịu thuế 50%","50%に課税"],["Chịu thuế suất 10%","税率10%で課税"]],a:1,
+  h:["Thuộc danh mục thu nhập được miễn thuế.","非課税所得のリストにある。"],
+  e:["Phần tiền lương làm việc ban đêm, làm thêm giờ được trả cao hơn so với tiền lương làm việc ban ngày, trong giờ theo BLLĐ là thu nhập được miễn thuế TNCN.","夜間労働・時間外労働で、労働法典に基づき昼間・所定内の賃金より高く支払われた部分は個人所得税が免除される。"],
+  v:[["tiền lương làm thêm giờ","時間外労働の賃金"],["phần trả cao hơn","割増部分"],["thu nhập được miễn thuế","非課税所得"]]},
+ {t:"pit",p:"Khoản nào sau đây được miễn thuế TNCN?",pj:"次のうち個人所得税が免除されるものはどれか。",
+  o:[["Tiền thưởng cuối năm","年末賞与"],["Tiền lương hưu do Bảo hiểm xã hội chi trả","社会保険から支払われる年金"],["Tiền lương tháng 13","13か月目の給与"],["Tiền hoa hồng môi giới","仲介手数料"]],a:1,
+  h:["Có 16 khoản thu nhập được miễn thuế.","非課税所得は16項目。"],
+  e:["Thu nhập được miễn thuế gồm (ví dụ): chuyển nhượng BĐS giữa người thân; phần lương làm thêm giờ cao hơn; tiền lương hưu do BHXH chi trả, từ quỹ hưu trí tự nguyện; học bổng; bồi thường hợp đồng bảo hiểm…","非課税所得の例：親族間の不動産譲渡、時間外労働の割増部分、社会保険・任意年金基金から支払われる年金、奨学金、保険金など。"],
+  v:[["tiền lương hưu","年金"],["Bảo hiểm xã hội (BHXH)","社会保険"],["học bổng","奨学金"],["tiền thưởng","賞与、ボーナス"]]},
+ {t:"pit",p:"Người sử dụng lao động tổ chức bữa ăn giữa ca cho người lao động (trực tiếp nấu ăn, mua suất ăn). Khoản này có tính vào thu nhập chịu thuế TNCN không?",pj:"使用者が労働者に勤務中の食事を提供する（社内調理・弁当購入）。この分は個人所得税の課税対象所得に含まれるか。",
+  o:[["Có, tính toàn bộ","含まれる（全額）"],["Không tính vào thu nhập chịu thuế","課税対象所得に含まれない"],["Tính 50%","50%を含める"],["Chỉ tính nếu vượt 1 triệu đồng/tháng","月100万ドンを超える場合のみ含める"]],a:1,
+  h:["Nếu chi tiền thay cho bữa ăn thì có mức trần theo hướng dẫn.","食事の代わりに現金を支給する場合は指針の上限がある。"],
+  e:["Tiền ăn giữa ca do người sử dụng lao động tổ chức bữa ăn (nấu ăn, mua suất ăn, cấp phiếu ăn) không tính vào thu nhập chịu thuế. Nếu chi tiền thì chỉ phần vượt mức hướng dẫn của Bộ LĐTBXH phải tính vào thu nhập chịu thuế.","使用者が食事を手配する（調理・弁当購入・食券支給）場合の食事代は課税対象外。現金支給の場合は、労働傷病兵社会省の指針の上限を超える部分だけ課税対象。"],
+  v:[["tiền ăn giữa ca","勤務中の食事代"],["suất ăn","弁当（1食分）"],["phiếu ăn","食券"],["Bộ LĐTBXH","労働傷病兵社会省"]]},
+ {t:"pit",p:"Tổ chức trả thu nhập cho cá nhân không ký HĐLĐ (hoặc HĐLĐ dưới 3 tháng) với tổng mức trả từ 2 triệu đồng/lần trở lên. Tỷ lệ khấu trừ thuế TNCN là?",pj:"労働契約を結んでいない（または3か月未満の契約の）個人に1回200万ドン以上を支払う。個人所得税の源泉徴収率は？",
+  o:[["5%",""],["10%",""],["20%",""],["Theo biểu lũy tiến","累進税率による"]],a:1,
+  h:["Khấu trừ trước khi trả cho cá nhân.","個人に支払う前に源泉徴収する。"],
+  e:["Người làm việc không ký HĐLĐ hoặc HĐLĐ dưới 3 tháng có tổng mức trả thu nhập từ 2.000.000 đồng/lần trở lên thì phải khấu trừ thuế theo mức 10% trên thu nhập trước khi trả cho cá nhân.","労働契約なし、または3か月未満の契約で1回200万ドン以上を支払う場合は、支払前に所得の10%を源泉徴収する。"],
+  v:[["khấu trừ thuế","源泉徴収"],["tổ chức trả thu nhập","所得の支払者"],["trước khi trả","支払う前に"]]},
+ {t:"pit",p:"Hạn nộp hồ sơ quyết toán thuế TNCN của cá nhân trực tiếp quyết toán với cơ quan thuế là?",pj:"個人が自ら税務当局に個人所得税の確定申告をする場合の期限は？",
+  o:[["Ngày cuối cùng của tháng thứ 3 kể từ khi kết thúc năm dương lịch","暦年終了から3か月目の末日"],["Ngày cuối cùng của tháng thứ 4 kể từ khi kết thúc năm dương lịch","暦年終了から4か月目の末日"],["Ngày 30 tháng 6","6月30日"],["Ngày 31 tháng 1","1月31日"]],a:1,
+  h:["Tổ chức trả thu nhập: tháng thứ 3.","支払者（会社）は3か月目。"],
+  e:["Hồ sơ quyết toán thuế năm (tổ chức): chậm nhất ngày cuối cùng của tháng thứ 3; quyết toán thuế TNCN của cá nhân trực tiếp quyết toán: chậm nhất ngày cuối cùng của tháng thứ 4 kể từ ngày kết thúc năm dương lịch.","組織の年次確定申告は3か月目の末日、個人が自ら行う個人所得税の確定申告は暦年終了から4か月目の末日まで。"],
+  v:[["trực tiếp quyết toán","自ら確定申告する"],["hồ sơ quyết toán thuế","確定申告書"],["tháng thứ 4","4か月目"]]},
+ {t:"pit",p:"Cá nhân cư trú có thu nhập tính thuế từ tiền lương tháng này là 40 triệu đồng. Thuế TNCN phải nộp (biểu 7 bậc: 5/10/15/20/25/30/35%, các mốc 5–10–18–32–52–80 triệu) là?",pj:"居住者の今月の給与の課税所得が4,000万ドン。個人所得税（7段階：5/10/15/20/25/30/35%、区切り500万・1,000万・1,800万・3,200万・5,200万・8,000万）は？",
+  o:[["6,75 triệu","675万"],["10 triệu","1,000万"],["8 triệu","800万"],["4,75 triệu","475万"]],a:0,
+  h:["Bậc 1–4 cộng lại 4,75 triệu; bậc 5 tính phần trên 32 triệu.","第1〜4段階の合計は475万。第5段階は3,200万超の部分。"],
+  e:["0,25 (5 × 5%) + 0,5 (5 × 10%) + 1,2 (8 × 15%) + 2,8 (14 × 20%) + 2 ((40 − 32) × 25%) = 6,75 triệu đồng.","0.25（5×5%）＋0.5（5×10%）＋1.2（8×15%）＋2.8（14×20%）＋2（(40−32)×25%）＝675万ドン。"],
+  v:[["thu nhập tính thuế","課税所得"],["bậc","段階"],["cộng lại","合計する"]]},
+ {t:"pit",p:"Khoản phụ cấp nào sau đây KHÔNG tính vào thu nhập chịu thuế từ tiền lương, tiền công?",pj:"次の手当のうち、給与所得の課税対象に含まれないものはどれか。",
+  o:[["Phụ cấp chức vụ","役職手当"],["Phụ cấp độc hại, nguy hiểm đối với ngành, nghề có yếu tố độc hại, nguy hiểm","有害・危険な業種・職務の有害・危険手当"],["Phụ cấp xăng xe","ガソリン代手当"],["Phụ cấp điện thoại vượt mức khoán","定額を超える電話手当"]],a:1,
+  h:["Các phụ cấp theo quy định của pháp luật mang tính bù đắp.","法令に基づく補償的な手当。"],
+  e:["Thu nhập từ tiền lương gồm các khoản phụ cấp, trợ cấp, trừ: trợ cấp người có công; phụ cấp quốc phòng, an ninh; phụ cấp độc hại, nguy hiểm đối với ngành, nghề, công việc có yếu tố độc hại, nguy hiểm; phụ cấp thu hút, khu vực…","給与所得には手当・補助金が含まれるが、次は除く：功労者への手当、国防・治安手当、有害・危険な業種・職務の有害・危険手当、誘致手当・地域手当など。"],
+  v:[["phụ cấp","手当"],["trợ cấp","補助金、手当"],["độc hại, nguy hiểm","有害・危険な"],["phụ cấp chức vụ","役職手当"]]},
+ {t:"pit",p:"Thu nhập từ bản quyền (chuyển giao quyền sử dụng đối tượng sở hữu trí tuệ) của cá nhân cư trú: phần thu nhập tính thuế là phần nào?",pj:"居住者のロイヤルティ所得（知的財産の使用権の移転）で、課税所得となるのはどの部分か。",
+  o:[["Toàn bộ thu nhập","所得の全額"],["Phần thu nhập vượt trên 10 triệu đồng theo hợp đồng chuyển nhượng","譲渡契約1件につき1,000万ドンを超える部分"],["Phần vượt trên 100 triệu đồng/năm","年1億ドンを超える部分"],["Không chịu thuế","非課税"]],a:1,
+  h:["Không phụ thuộc số lần thanh toán.","支払回数に関係しない。"],
+  e:["Thu nhập tính thuế từ bản quyền là phần thu nhập vượt trên 10 triệu đồng theo hợp đồng chuyển nhượng, không phụ thuộc số lần thanh toán; nhiều hợp đồng cùng một đối tượng với cùng người sử dụng thì tính trên tổng các hợp đồng.","ロイヤルティの課税所得は、譲渡契約1件につき1,000万ドンを超える部分で、支払回数を問わない。同じ対象を同じ使用者に複数契約で供与する場合は合計で判定する。"],
+  v:[["bản quyền","ロイヤルティ、著作権"],["đối tượng sở hữu trí tuệ","知的財産の対象"],["hợp đồng chuyển nhượng","譲渡契約"]]},
+
+ /* ---------- 税務管理 ---------- */
+ {t:"adm",p:"Thời hạn nộp hồ sơ khai thuế đối với loại thuế khai và nộp theo tháng là?",pj:"月次で申告・納付する税の申告書の提出期限は？",
+  o:[["Ngày thứ 10 của tháng tiếp theo","翌月10日"],["Ngày thứ 20 của tháng tiếp theo tháng phát sinh nghĩa vụ thuế","納税義務発生月の翌月20日"],["Ngày cuối cùng của tháng tiếp theo","翌月末日"],["Ngày 30 của tháng phát sinh","発生月の30日"]],a:1,
+  h:["Theo quý: ngày cuối cùng của tháng đầu quý sau.","四半期なら翌四半期の最初の月の末日。"],
+  e:["Khai theo tháng: chậm nhất ngày thứ 20 của tháng tiếp theo; khai theo quý: chậm nhất ngày cuối cùng của tháng đầu của quý tiếp theo. Nếu ngày cuối cùng trùng ngày nghỉ thì tính là ngày làm việc liền kề sau đó.","月次申告は翌月20日、四半期申告は翌四半期の最初の月の末日まで。期限が休日なら翌営業日。"],
+  v:[["khai thuế theo tháng / quý","月次／四半期申告"],["hồ sơ khai thuế","税務申告書"],["ngày làm việc liền kề","直後の営業日"]]},
+ {t:"adm",p:"Doanh nghiệp khai VAT theo quý. Hạn nộp hồ sơ khai thuế quý I là?",pj:"VATを四半期ごとに申告する企業。第1四半期の申告期限は？",
+  o:[["20/4","4月20日"],["30/4","4月30日"],["31/3","3月31日"],["31/5","5月31日"]],a:1,
+  h:["Ngày cuối cùng của tháng đầu quý tiếp theo.","翌四半期の最初の月の末日。"],
+  e:["Khai theo quý: chậm nhất là ngày cuối cùng của tháng đầu của quý tiếp theo quý phát sinh nghĩa vụ thuế → quý I nộp chậm nhất 30/4.","四半期申告は翌四半期の最初の月の末日まで→第1四半期は4月30日。"],
+  v:[["quý I","第1四半期"],["tháng đầu của quý tiếp theo","翌四半期の最初の月"]]},
+ {t:"adm",p:"Hộ, cá nhân kinh doanh nộp thuế theo phương pháp khoán phải nộp hồ sơ khai thuế khoán chậm nhất là?",pj:"定額課税方式（khoán）で納税する個人事業世帯・個人事業主の定額申告書の提出期限は？",
+  o:[["Ngày 15 tháng 12 của năm trước liền kề","前年の12月15日"],["Ngày 31 tháng 1 của năm tính thuế","課税年の1月31日"],["Ngày cuối cùng của tháng thứ 3","3か月目の末日"],["Ngày 30 tháng 6","6月30日"]],a:0,
+  h:["Mới kinh doanh: trong 10 ngày kể từ ngày bắt đầu kinh doanh.","新規開業なら開業日から10日以内。"],
+  e:["Hồ sơ khai thuế khoán: chậm nhất ngày 15/12 của năm trước liền kề; hộ, cá nhân mới kinh doanh: chậm nhất 10 ngày kể từ ngày bắt đầu kinh doanh.","定額申告書は前年12月15日まで。新規開業の世帯・個人は開業日から10日以内。"],
+  v:[["thuế khoán","定額課税（推計課税）"],["năm trước liền kề","前年"],["bắt đầu kinh doanh","開業する"]]},
+ {t:"adm",p:"Người nộp thuế khai sai dẫn đến thiếu số tiền thuế phải nộp (không thuộc trường hợp trốn thuế). Mức phạt là?",pj:"納税者が誤った申告をして納付税額が不足した（脱税には当たらない）。罰金はいくらか。",
+  o:[["10% số tiền thuế khai thiếu","過少申告税額の10%"],["20% số tiền thuế khai thiếu","過少申告税額の20%"],["Từ 1 đến 3 lần số thuế khai thiếu","過少申告税額の1〜3倍"],["Không bị phạt, chỉ nộp bổ sung","罰金なし、追加納付のみ"]],a:1,
+  h:["Trốn thuế mới bị phạt 1–3 lần.","1〜3倍は脱税の場合。"],
+  e:["Phạt 20% số tiền thuế khai thiếu hoặc số thuế khai tăng được miễn, giảm, hoàn (hành vi khai sai theo Điều 142 Luật QLT); phạt từ 1 đến 3 lần số tiền thuế trốn (Điều 143). Kèm biện pháp buộc nộp đủ số thuế thiếu.","過少申告や免税・減税・還付額の過大申告（税務管理法第142条）は不足税額の20%の罰金。脱税（第143条）は脱税額の1〜3倍。あわせて不足税額の納付を命じられる。"],
+  v:[["khai sai","誤った申告"],["khai thiếu","過少申告"],["trốn thuế","脱税"],["buộc nộp đủ","全額納付を命じる"]]},
+ {t:"adm",p:"Hành vi trốn thuế bị phạt tiền ở mức nào?",pj:"脱税行為の罰金はどの水準か。",
+  o:[["20% số tiền thuế trốn","脱税額の20%"],["Từ 1 lần đến 3 lần số tiền thuế trốn","脱税額の1倍〜3倍"],["Cố định 100 triệu đồng","定額1億ドン"],["Từ 5 đến 10 lần số tiền thuế trốn","脱税額の5〜10倍"]],a:1,
+  h:["Theo Điều 143 Luật Quản lý thuế.","税務管理法第143条。"],
+  e:["Phạt từ 1 lần đến 3 lần số tiền thuế trốn đối với hành vi trốn thuế (Điều 143 Luật QLT), kèm biện pháp buộc nộp đủ số tiền thuế trốn.","脱税（税務管理法第143条）には脱税額の1〜3倍の罰金。あわせて脱税額の全額納付を命じられる。"],
+  v:[["số tiền thuế trốn","脱税額"],["phạt tiền","罰金"],["biện pháp khắc phục hậu quả","是正措置"]]},
+ {t:"adm",p:"Đối với cùng một hành vi vi phạm hành chính về quản lý thuế (trừ khai sai dẫn đến thiếu thuế và trốn thuế), mức phạt tiền đối với tổ chức so với cá nhân là?",pj:"同じ税務管理上の行政違反（過少申告と脱税を除く）について、組織の罰金は個人と比べてどうか。",
+  o:[["Bằng nhau","同額"],["Bằng 2 lần","2倍"],["Bằng 3 lần","3倍"],["Bằng một nửa","半額"]],a:1,
+  h:["Ngoại lệ: khai sai dẫn đến thiếu thuế, trốn thuế.","例外：過少申告と脱税。"],
+  e:["Đối với cùng một hành vi vi phạm hành chính về quản lý thuế thì mức phạt tiền đối với tổ chức bằng 2 lần mức phạt đối với cá nhân, trừ hành vi khai sai dẫn đến thiếu thuế và hành vi trốn thuế.","同じ税務管理上の行政違反では、組織の罰金は個人の2倍。ただし過少申告と脱税は除く。"],
+  v:[["tổ chức / cá nhân","組織／個人"],["vi phạm hành chính về quản lý thuế","税務管理上の行政違反"],["mức phạt tiền","罰金額"]]},
+ {t:"adm",p:"Người nộp thuế bị cưỡng chế thi hành quyết định hành chính về quản lý thuế khi có tiền thuế nợ quá bao nhiêu ngày kể từ ngày hết thời hạn nộp?",pj:"納税者が税務管理の行政決定の強制執行を受けるのは、納付期限から何日を超えて滞納した場合か。",
+  o:[["30 ngày","30日"],["60 ngày","60日"],["90 ngày","90日"],["180 ngày","180日"]],a:2,
+  h:["Còn các trường hợp khác: hết thời hạn gia hạn, phát tán tài sản, bỏ trốn…","ほかに、猶予期限の経過、財産の散逸、逃亡などの場合もある。"],
+  e:["Các trường hợp bị cưỡng chế: tiền thuế nợ quá 90 ngày kể từ ngày hết thời hạn nộp; nợ khi hết thời hạn gia hạn nộp; nợ thuế có hành vi phát tán tài sản hoặc bỏ trốn; không chấp hành quyết định xử phạt…","強制執行の対象：納付期限から90日を超える滞納、納付猶予期限の経過後の滞納、財産の散逸や逃亡を伴う滞納、処分決定に従わない場合など。"],
+  v:[["cưỡng chế","強制執行"],["tiền thuế nợ","滞納税額"],["gia hạn nộp thuế","納付猶予"],["phát tán tài sản","財産を散逸させる"]]},
+ {t:"adm",p:"Ngày cuối cùng của thời hạn nộp hồ sơ khai thuế trùng với ngày nghỉ theo quy định. Hạn nộp được xác định như thế nào?",pj:"申告書の提出期限の最終日が法定の休日に当たる。期限はどうなるか。",
+  o:[["Phải nộp trước ngày nghỉ","休日の前に提出しなければならない"],["Là ngày làm việc liền kề sau ngày nghỉ đó","その休日の直後の営業日"],["Được gia hạn thêm 10 ngày","10日延長される"],["Bị coi là nộp chậm","遅延提出とみなされる"]],a:1,
+  h:["Quy định chung về thời hạn trong Luật QLT.","税務管理法の期限に関する一般規定。"],
+  e:["Trường hợp ngày cuối cùng của thời hạn nộp hồ sơ khai thuế trùng với ngày nghỉ theo quy định thì ngày cuối cùng của thời hạn được tính là ngày làm việc liền kề sau ngày nghỉ đó.","申告期限の最終日が休日に当たる場合、その休日の直後の営業日が期限となる。"],
+  v:[["ngày nghỉ theo quy định","法定休日"],["ngày làm việc liền kề sau","直後の営業日"],["thời hạn","期限"]]},
+ {t:"adm",p:"Hạn nộp hồ sơ khai thuế năm (không phải hồ sơ quyết toán) đối với loại thuế có kỳ tính thuế theo năm là?",pj:"年単位の税で、年次申告書（確定申告書ではない）の提出期限は？",
+  o:[["Ngày cuối cùng của tháng đầu tiên của năm dương lịch hoặc năm tài chính","暦年または事業年度の最初の月の末日"],["Ngày cuối cùng của tháng thứ 3 sau khi kết thúc năm","年度終了後3か月目の末日"],["Ngày 20 tháng 1","1月20日"],["Ngày 31 tháng 12 năm trước","前年12月31日"]],a:0,
+  h:["Phân biệt với hồ sơ quyết toán thuế năm.","年次確定申告書と区別する。"],
+  e:["Kỳ tính thuế theo năm: hồ sơ quyết toán thuế năm – chậm nhất ngày cuối cùng của tháng thứ 3 kể từ khi kết thúc năm; hồ sơ khai thuế năm – chậm nhất ngày cuối cùng của tháng đầu tiên của năm dương lịch hoặc năm tài chính.","年単位の税：年次確定申告書は年度終了から3か月目の末日、年次申告書は暦年または事業年度の最初の月の末日まで。"],
+  v:[["hồ sơ khai thuế năm","年次申告書"],["hồ sơ quyết toán thuế năm","年次確定申告書"],["tháng đầu tiên","最初の月"]]},
+
+ /* ---------- 計画・税務代理 ---------- */
+ {t:"agt",p:"Điều kiện để doanh nghiệp được cấp giấy xác nhận đủ điều kiện kinh doanh dịch vụ làm thủ tục về thuế (đại lý thuế) là gì?",pj:"企業が税務手続代行業（税務代理人）の営業資格確認書を受けるための条件は？",
+  o:[["Có vốn điều lệ từ 5 tỷ đồng","定款資本50億ドン以上"],["Là doanh nghiệp thành lập theo quy định và có ít nhất 02 người có chứng chỉ hành nghề dịch vụ làm thủ tục về thuế làm việc toàn thời gian","法に従って設立された企業で、税務手続代行業の資格証を持つ常勤者が2人以上いる"],["Có ít nhất 05 kế toán viên hành nghề","会計実務者が5人以上いる"],["Hoạt động liên tục từ 3 năm trở lên","3年以上継続して営業している"]],a:1,
+  h:["Cơ quan cấp: Cục Thuế tỉnh, thành phố.","発行機関：省・市の税務局。"],
+  e:["Điều kiện: (1) là doanh nghiệp đã được thành lập theo quy định của pháp luật; (2) có ít nhất 02 người được cấp chứng chỉ hành nghề dịch vụ làm thủ tục về thuế, làm việc toàn thời gian tại doanh nghiệp. Cục Thuế tỉnh, thành phố cấp giấy xác nhận.","条件：①法に従って設立された企業、②税務手続代行業の資格証を持つ常勤者が2人以上。確認書は省・市の税務局が発行する。"],
+  v:[["đại lý thuế","税務代理人（税務代理業者）"],["dịch vụ làm thủ tục về thuế","税務手続代行業"],["chứng chỉ hành nghề","業務資格証"],["toàn thời gian","常勤（フルタイム）"],["Cục Thuế","税務局"]]},
+ {t:"agt",p:"Phân biệt \"làm thủ tục về thuế\" và \"tư vấn thuế\": điều nào sau đây ĐÚNG?",pj:"「税務手続代行」と「税務コンサルティング」の違いについて、正しいものはどれか。",
+  o:[["Hai khái niệm hoàn toàn giống nhau","両者はまったく同じ"],["Làm thủ tục về thuế là thay mặt khách hàng đăng ký, khai, nộp, quyết toán, đề nghị hoàn, miễn, giảm thuế; tư vấn thuế là đưa ra lời khuyên để tối ưu nghĩa vụ thuế cho hoạt động tương lai","税務手続代行は顧客に代わって登録・申告・納付・確定申告・還付や免税・減税の申請を行うこと。税務コンサルティングは将来の活動の税負担を最適化する助言をすること"],["Tư vấn thuế chỉ dành cho cá nhân","税務コンサルティングは個人向けだけ"],["Làm thủ tục về thuế chỉ bao gồm khiếu nại thuế","税務手続代行は不服申立てだけ"]],a:1,
+  h:["Một bên hướng tới thủ tục hiện tại, một bên hướng tới tương lai.","一方は現在の手続き、もう一方は将来に向けたもの。"],
+  e:["Làm thủ tục về thuế: thay mặt khách hàng xử lý đăng ký thuế, khai thuế, nộp thuế, quyết toán thuế, khiếu nại, lập hồ sơ đề nghị miễn, giảm, hoàn thuế. Tư vấn thuế: cung cấp lời khuyên cho khách hàng về cách tối ưu trách nhiệm thuế của các hoạt động trong tương lai.","税務手続代行：顧客に代わり、税務登録・申告・納付・確定申告・不服申立て・免税・減税・還付申請書の作成を行う。税務コンサルティング：将来の活動の税負担を最適化する方法を助言する。"],
+  v:[["làm thủ tục về thuế","税務手続代行"],["tư vấn thuế","税務コンサルティング"],["khiếu nại về thuế","税務の不服申立て"],["tối ưu","最適化する"]]},
+ {t:"agt",p:"Theo tài liệu ôn thi, mục đích của kế hoạch thuế là gì?",pj:"受験テキストによれば、タックスプランニングの目的は何か。",
+  o:[["Chỉ nhằm tối thiểu hóa số thuế phải nộp trong mọi trường hợp","いかなる場合も納税額を最小化することだけ"],["Tối thiểu hóa thuế chỉ là mục đích ngắn hạn; mục tiêu là tối đa hóa giá trị doanh nghiệp, thuế là một trong nhiều nhân tố","税の最小化は短期的な目的にすぎず、目標は企業価値の最大化。税は多くの要素の一つ"],["Trốn thuế một cách an toàn","安全に脱税すること"],["Hoãn nộp thuế vô thời hạn","無期限に納税を延期すること"]],a:1,
+  h:["Chiến lược giảm thuế có thể phát sinh nhiều chi phí khác.","税を減らす戦略は別のコストを生むことがある。"],
+  e:["Tối thiểu hóa trách nhiệm thuế chỉ là mục đích ngắn hạn; thuế chỉ là một nhân tố khi hoạch định chiến lược kinh doanh. Mục tiêu của nhà kinh doanh là tối đa hóa giá trị của tổ chức; tập trung tiết kiệm thuế mà bỏ qua tăng doanh số, chất lượng có thể gây tổn hại.","税負担の最小化は短期的な目的にすぎず、税は経営戦略の一要素にすぎない。目標は組織の価値の最大化で、売上や品質の改善を無視して節税ばかりに集中すると損失を招きうる。"],
+  v:[["kế hoạch thuế","タックスプランニング"],["tối thiểu hóa / tối đa hóa","最小化／最大化"],["giá trị doanh nghiệp","企業価値"],["chiến lược kinh doanh","経営戦略"]]},
+ {t:"agt",p:"Hoạt động nào sau đây là \"tư vấn thuế\" theo nghĩa tài liệu ôn thi?",pj:"受験テキストの意味での「税務コンサルティング」として当てはまる業務はどれか。",
+  o:[["Thay khách hàng nộp tờ khai VAT hằng tháng","顧客に代わって月次VAT申告書を提出する"],["Đưa ra phương án cơ cấu giao dịch sắp tới để tối ưu nghĩa vụ thuế cho khách hàng","顧客のために、今後の取引の構成案を税負担が最適になるよう提案する"],["Nộp tiền thuế vào ngân sách thay khách hàng","顧客に代わって税金を国庫に納付する"],["Lập hồ sơ đề nghị hoàn thuế cho khách hàng","顧客の還付申請書を作成する"]],a:1,
+  h:["Tư vấn hướng tới hoạt động tương lai.","コンサルティングは将来の活動に向けたもの。"],
+  e:["Nộp tờ khai, nộp thuế, lập hồ sơ hoàn thuế là làm thủ tục về thuế. Đưa ra lời khuyên về cách tối ưu trách nhiệm thuế của hoạt động tương lai (ví dụ cơ cấu giao dịch sắp tới) là tư vấn thuế.","申告書の提出・納付・還付申請書の作成は税務手続代行。将来の活動の税負担の最適化を助言すること（例：今後の取引の構成）は税務コンサルティング。"],
+  v:[["phương án","案、プラン"],["cơ cấu giao dịch","取引の構成（ストラクチャー）"],["sắp tới","今後の、近く行う"]]},
+ {t:"vat",p:"Doanh nghiệp cho thuê văn phòng, khách hàng trả trước tiền thuê 3 năm là 360 triệu đồng (chưa VAT). Giá tính thuế GTGT là?",pj:"企業がオフィスを賃貸し、顧客が3年分の賃料3億6,000万ドン（VAT抜き）を前払いした。VATの課税標準は？",
+  o:[["120 triệu đồng mỗi năm","毎年1億2,000万ドン"],["360 triệu đồng (số tiền trả trước cho thời hạn thuê)","3億6,000万ドン（賃借期間分の前払額）"],["30 triệu đồng mỗi tháng","毎月3,000万ドン"],["Không chịu VAT","VATの対象外"]],a:1,
+  h:["Cho thuê trả trước: tính trên số tiền trả trước.","前払いの賃貸は前払額に課税。"],
+  e:["Cho thuê tài sản: giá tính thuế là số tiền cho thuê chưa có VAT; trả từng kỳ thì theo số trả từng kỳ, trả trước cho thời hạn thuê thì theo số tiền trả trước chưa có VAT.","資産の賃貸の課税標準はVAT抜きの賃料。期ごとの支払なら各期の額、賃借期間分の前払いなら前払額（VAT抜き）。"],
+  v:[["cho thuê tài sản","資産の賃貸"],["trả trước tiền thuê","賃料の前払い"],["thời hạn thuê","賃借期間"]]},
+ {t:"vat",p:"Hoạt động kinh doanh bất động sản có giá tính thuế GTGT là?",pj:"不動産事業のVAT課税標準は？",
+  o:[["Toàn bộ giá bán bất động sản","不動産の販売価格の全額"],["Giá bán chưa có VAT trừ tiền sử dụng đất hoặc tiền thuê đất nộp ngân sách (giá đất được trừ)","VAT抜き販売価格から国庫に納めた土地使用料・地代（控除できる土地価格）を差し引いた額"],["Chỉ tiền sử dụng đất","土地使用料のみ"],["Giá vốn xây dựng","建設原価"]],a:1,
+  h:["Chuyển quyền sử dụng đất không chịu VAT.","土地使用権の移転はVAT非課税。"],
+  e:["Kinh doanh bất động sản: giá tính thuế là giá bán chưa có VAT trừ tiền sử dụng đất hoặc tiền thuê đất nộp ngân sách nhà nước (giá đất được trừ).","不動産事業の課税標準は、VAT抜き販売価格から国庫に納めた土地使用料・地代（控除できる土地価格）を差し引いた額。"],
+  v:[["kinh doanh bất động sản","不動産事業"],["giá đất được trừ","控除できる土地価格"],["ngân sách nhà nước","国庫（国家予算）"]]},
+ {t:"vat",p:"Trường hợp nào sau đây KHÔNG được áp dụng thuế suất VAT 0% dù cung cấp cho nước ngoài?",pj:"外国向けの提供でも、VAT税率0%が適用されないのはどれか。",
+  o:[["Hàng hóa sản xuất trong nước xuất khẩu","国内で製造した物品の輸出"],["Chuyển giao công nghệ, chuyển nhượng quyền sở hữu trí tuệ ra nước ngoài","外国への技術移転・知的財産権の譲渡"],["Dịch vụ gia công cho bên nước ngoài","外国側のための加工サービス"],["Dịch vụ xuất khẩu tiêu dùng ngoài Việt Nam","ベトナム国外で消費される輸出サービス"]],a:1,
+  h:["Có danh sách các trường hợp đặc thù không áp dụng 0%.","0%を適用しない特別な場合のリストがある。"],
+  e:["Không áp dụng 0%: chuyển giao công nghệ, chuyển nhượng quyền SHTT ra nước ngoài; tái bảo hiểm ra nước ngoài, cấp tín dụng, chuyển nhượng vốn, phái sinh; bưu chính, viễn thông; thuốc lá, rượu, bia nhập khẩu rồi xuất khẩu; xăng dầu bán vào khu phi thuế quan… Các trường hợp này áp dụng thuế suất như bán trong nước.","0%を適用しない：外国への技術移転・知的財産権の譲渡、外国への再保険・与信・出資持分の譲渡・デリバティブ、郵便・通信、輸入後に輸出するたばこ・酒・ビール、非関税区域に販売するガソリンなど。国内販売と同じ税率を適用する。"],
+  v:[["chuyển giao công nghệ","技術移転"],["tái bảo hiểm","再保険"],["bưu chính, viễn thông","郵便、通信"],["phái sinh","デリバティブ"]]},
+ {t:"vat",p:"Tổ chức hợp tác kinh doanh với cá nhân. Ai có trách nhiệm khai VAT đối với doanh thu của hoạt động hợp tác?",pj:"組織が個人と事業協力（BCC）を行う。協力事業の売上についてVATを申告する責任は誰にあるか。",
+  o:[["Mỗi bên khai phần doanh thu được chia","各当事者が配分された売上分を申告"],["Tổ chức khai thuế đối với toàn bộ doanh thu của hoạt động hợp tác, không phân biệt hình thức phân chia kết quả","組織が、利益の配分方法にかかわらず協力事業の売上全額について申告する"],["Cá nhân khai toàn bộ","個人が全額を申告"],["Không phải khai VAT","VAT申告は不要"]],a:1,
+  h:["Phần chia cho cá nhân cũng nằm trong doanh thu của tổ chức.","個人への配分分も組織の売上に含まれる。"],
+  e:["Trường hợp tổ chức hợp tác với cá nhân thì tổ chức có trách nhiệm khai VAT đối với toàn bộ doanh thu của hoạt động hợp tác kinh doanh, không phân biệt hình thức phân chia kết quả; phần chia cho cá nhân cũng tính vào VAT đầu ra của tổ chức.","組織が個人と協力する場合、組織が利益配分の方法を問わず協力事業の売上全額についてVATを申告する。個人への配分分も組織の売上VATに含める。"],
+  v:[["hợp tác kinh doanh","事業協力"],["phân chia kết quả","成果（利益）の配分"],["VAT đầu ra","売上VAT"]]},
+ {t:"vat",p:"Thuế GTGT đầu vào phát sinh trong tháng chưa được khấu trừ hết thì xử lý như thế nào?",pj:"当月に発生した仕入VATを控除しきれなかった場合、どう扱うか。",
+  o:[["Mất quyền khấu trừ","控除権を失う"],["Được khấu trừ vào tháng, quý tiếp theo","翌月・翌四半期に控除できる"],["Phải đề nghị hoàn ngay trong tháng","その月のうちに還付を申請しなければならない"],["Tính vào chi phí được trừ","損金に算入する"]],a:1,
+  h:["Nguyên tắc khấu trừ theo kỳ phát sinh.","発生した期で控除する原則。"],
+  e:["VAT đầu vào phát sinh trong tháng, quý nào được kê khai, khấu trừ khi xác định số thuế phải nộp của tháng, quý đó; số chưa khấu trừ hết được khấu trừ vào tháng, quý tiếp theo. Sai sót được khai bổ sung trước khi có quyết định kiểm tra, thanh tra.","仕入VATは発生した月・四半期の納付税額の計算で申告・控除する。控除しきれない分は翌月・翌四半期に控除する。誤りは検査・監査の決定前なら修正申告できる。"],
+  v:[["kê khai, khấu trừ","申告・控除する"],["khai bổ sung","修正申告（追加申告）"],["kiểm tra, thanh tra","検査、監査"]]},
+ {t:"vat",p:"Doanh nghiệp nộp VAT theo phương pháp trực tiếp trên doanh thu, có doanh thu dịch vụ tư vấn 500 và doanh thu bán hàng hóa 1.000 trong kỳ. Thuế GTGT phải nộp là?",pj:"売上直接法でVATを納める企業。当期のコンサルティングサービス売上500、物品販売売上1,000。納付すべきVATは？",
+  o:[["15",""],["35",""],["45",""],["75",""]],a:1,
+  h:["Dịch vụ 5%; phân phối hàng hóa 1%.","サービス5%、物品流通1%。"],
+  e:["Thuế GTGT = 500 × 5% + 1.000 × 1% = 25 + 10 = 35.","VAT＝500×5%＋1,000×1%＝25＋10＝35。"],
+  v:[["dịch vụ tư vấn","コンサルティングサービス"],["doanh thu bán hàng hóa","物品販売売上"]]},
+ {t:"sct",p:"Công ty bia thu tiền cược vỏ chai của khách hàng. Cuối quý quyết toán, phần tiền cược tương ứng số vỏ chai KHÔNG thu hồi được xử lý thế nào về thuế TTĐB?",pj:"ビール会社が顧客から瓶の保証金を受け取った。四半期末の精算で、回収できなかった瓶に対応する保証金は特別消費税上どう扱うか。",
+  o:[["Không chịu thuế TTĐB","特別消費税の対象外"],["Phải đưa vào doanh thu tính thuế TTĐB","特別消費税の課税売上に含める"],["Trả lại toàn bộ cho khách hàng","全額を顧客に返す"],["Chỉ chịu VAT","VATだけかかる"]],a:1,
+  h:["Tiền cược vỏ chai hoàn trả cho khách thì không tính.","顧客に返還した保証金は含めない。"],
+  e:["Tiền cược vỏ chai trả lại cho khách tương ứng số vỏ thu hồi không tính; phần tiền đặt cược tương ứng số vỏ chai không thu hồi được phải đưa vào doanh thu tính thuế TTĐB.","回収した瓶に対応して返還した保証金は含めないが、回収できなかった瓶に対応する保証金は特別消費税の課税売上に含める。"],
+  v:[["tiền cược vỏ chai","瓶の保証金（デポジット）"],["thu hồi","回収する"],["doanh thu tính thuế","課税売上"]]},
+ {t:"sct",p:"Cơ sở nhập khẩu tách riêng cục nóng của điều hòa nhiệt độ công suất 12.000 BTU. Cục nóng này có thuộc đối tượng chịu thuế TTĐB không?",pj:"輸入業者が能力12,000BTUのエアコンの室外機だけを分けて輸入した。この室外機は特別消費税の課税対象か。",
+  o:[["Không, vì không phải sản phẩm hoàn chỉnh","対象外（完成品ではないため）"],["Có, vẫn chịu thuế TTĐB như điều hòa hoàn chỉnh","対象。完成品のエアコンと同様に課税される"],["Chỉ chịu thuế nhập khẩu","輸入税だけかかる"],["Chịu 50% thuế suất","税率の半分で課税"]],a:1,
+  h:["Ngoại lệ đối với nguyên tắc \"sản phẩm hoàn chỉnh\".","「完成品」原則の例外。"],
+  e:["Hàng chịu thuế TTĐB là sản phẩm hoàn chỉnh, không bao gồm bộ linh kiện để lắp ráp; riêng điều hòa từ 90.000 BTU trở xuống, nếu bán hoặc nhập khẩu tách riêng cục nóng hoặc cục lạnh thì vẫn chịu thuế TTĐB như sản phẩm hoàn chỉnh.","特別消費税の課税物品は完成品で、組立用部品セットは含まない。ただし9万BTU以下のエアコンは、室外機・室内機を分けて販売・輸入しても完成品と同様に課税される。"],
+  v:[["cục nóng / cục lạnh","室外機／室内機"],["sản phẩm hoàn chỉnh","完成品"],["bộ linh kiện để lắp ráp","組立用部品セット"]]},
+ {t:"sct",p:"Cơ sở A nhập khẩu nguyên liệu (rượu nước) đã nộp thuế TTĐB khâu nhập khẩu; phần phân bổ cho số chai rượu đã bán là 150. Thuế TTĐB phát sinh khi bán rượu thành phẩm là 350. Số thuế TTĐB A phải nộp là?",pj:"事業所Aは原料（原酒）を輸入し、輸入段階の特別消費税を納付済み。販売した瓶詰め酒に配分される額は150。製品の販売時の特別消費税は350。Aが納める特別消費税は？",
+  o:[["350",""],["200",""],["500",""],["150",""]],a:1,
+  h:["Được khấu trừ thuế TTĐB của nguyên liệu nhập khẩu tương ứng hàng đã bán.","販売分に対応する輸入原料の特別消費税を控除できる。"],
+  e:["Thuế TTĐB phải nộp = thuế TTĐB khâu bán ra − thuế TTĐB đã nộp của nguyên liệu nhập khẩu tương ứng hàng đã bán = 350 − 150 = 200.","納付額＝販売段階の特別消費税−販売分に対応する輸入原料の納付済み特別消費税＝350−150＝200。"],
+  v:[["nguyên liệu","原料"],["thành phẩm","製品"],["phân bổ","配分する"]]},
+ {t:"sct",p:"Theo tài liệu ôn thi, thuế suất thuế TTĐB đối với dịch vụ kinh doanh vũ trường, mát xa, ka-ra-ô-kê là?",pj:"受験テキストによれば、ダンスホール・マッサージ・カラオケ事業の特別消費税率は？",
+  o:[["10%",""],["20%",""],["30%",""],["35%",""]],a:2,
+  h:["Ví dụ về mức thuế tỷ lệ.","比例税率の例として挙げられている。"],
+  e:["Tài liệu nêu ví dụ: thuế TTĐB quy định thuế suất đối với dịch vụ kinh doanh vũ trường, mát xa, ka-ra-ô-kê là 30% (thuế suất tỷ lệ).","テキストの例：特別消費税ではダンスホール・マッサージ・カラオケの税率は30%（比例税率）。"],
+  v:[["vũ trường","ダンスホール"],["mát xa, ka-ra-ô-kê","マッサージ、カラオケ"]]},
+ {t:"xnk",p:"Theo Luật Thuế XNK, có những phương pháp tính thuế nào?",pj:"輸出入税法上の税額計算方法はどれか。",
+  o:[["Chỉ theo tỷ lệ phần trăm","パーセンテージ方式のみ"],["Theo tỷ lệ phần trăm, tuyệt đối và hỗn hợp","パーセンテージ方式、絶対額方式、混合方式"],["Theo lũy tiến từng phần","超過累進方式"],["Khoán theo năm","年間定額方式"]],a:1,
+  h:["Ví dụ thuế tuyệt đối: ô tô đã qua sử dụng.","絶対額方式の例：中古車。"],
+  e:["Thuế XNK có ba phương pháp: theo tỷ lệ phần trăm (trị giá tính thuế × thuế suất), tuyệt đối (lượng hàng × mức thuế tuyệt đối) và hỗn hợp (kết hợp hai phương pháp).","輸出入税の計算方法は3つ：パーセンテージ方式（課税価格×税率）、絶対額方式（数量×定額）、混合方式（両者の組合せ）。"],
+  v:[["phương pháp tính thuế","税額計算方法"],["tuyệt đối","絶対額（従量）"],["hỗn hợp","混合"]]},
+ {t:"xnk",p:"Doanh nghiệp nhập khẩu lô hàng: trị giá hải quan 2.000, thuế suất nhập khẩu 15%. Thuế nhập khẩu phải nộp là?",pj:"企業が貨物を輸入した：税関価格2,000、輸入税率15%。納付すべき輸入税は？",
+  o:[["150",""],["300",""],["345",""],["2.300",""]],a:1,
+  h:["Trị giá tính thuế × thuế suất.","課税価格×税率。"],
+  e:["Thuế nhập khẩu (phương pháp tỷ lệ %) = trị giá tính thuế × thuế suất = 2.000 × 15% = 300.","輸入税（パーセンテージ方式）＝課税価格×税率＝2,000×15%＝300。"],
+  v:[["trị giá hải quan","税関価格"],["thuế nhập khẩu","輸入税"]]},
+ {t:"xnk",p:"Hàng hóa xuất khẩu để gia công rồi nhập khẩu trở lại được miễn thuế như thế nào?",pj:"加工のために輸出し再輸入する物品は、どのように免税されるか。",
+  o:[["Miễn toàn bộ thuế nhập khẩu của sản phẩm gia công","加工品の輸入税を全額免除"],["Miễn thuế XK và thuế NK tính trên phần trị giá nguyên vật liệu xuất khẩu cấu thành sản phẩm gia công","加工品を構成する輸出原材料の価額部分について、輸出税・輸入税を免除"],["Không được miễn","免除されない"],["Chỉ miễn thuế xuất khẩu","輸出税だけ免除"]],a:1,
+  h:["Có ngoại lệ với tài nguyên, khoáng sản chiếm từ 51% giá thành.","資源・鉱物が原価の51%以上なら例外。"],
+  e:["Hàng xuất khẩu để gia công sau đó nhập khẩu được miễn thuế XK và NK tính trên phần trị giá nguyên vật liệu xuất khẩu cấu thành sản phẩm gia công; nếu là tài nguyên, khoáng sản hoặc sản phẩm có tài nguyên, khoáng sản cộng chi phí năng lượng từ 51% giá thành trở lên thì không được miễn.","加工用に輸出して再輸入する物品は、加工品を構成する輸出原材料の価額について輸出税・輸入税が免除される。資源・鉱物、または資源・鉱物とエネルギー費が原価の51%以上の製品は免除されない。"],
+  v:[["gia công","加工"],["cấu thành","構成する"],["tài nguyên, khoáng sản","資源、鉱物"],["giá thành","原価"]]},
+
+ /* 法人所得税 追加 */
+ {t:"cit",p:"Doanh nghiệp có nhiều hoạt động SXKD áp dụng các mức thuế suất TNDN khác nhau thì phải làm gì?",pj:"異なる法人税率が適用される複数の事業を営む企業は、どうしなければならないか。",
+  o:[["Áp dụng thuế suất cao nhất cho toàn bộ thu nhập","全所得に最も高い税率を適用"],["Tính riêng thu nhập của từng hoạt động nhân với thuế suất tương ứng","事業ごとに所得を区分し、対応する税率を掛ける"],["Áp dụng thuế suất bình quân","平均税率を適用"],["Chọn một thuế suất có lợi nhất","最も有利な税率を1つ選ぶ"]],a:1,
+  h:["Phải hạch toán riêng.","区分経理が必要。"],
+  e:["Doanh nghiệp có nhiều hoạt động áp dụng nhiều mức thuế suất khác nhau thì phải tính riêng thu nhập của từng hoạt động nhân với thuế suất tương ứng.","異なる税率の事業が複数ある企業は、事業ごとに所得を区分して対応する税率を掛ける。"],
+  v:[["tính riêng","区分して計算する"],["thuế suất tương ứng","対応する税率"]]},
+ {t:"cit",p:"Khoản chi nào sau đây KHÔNG được trừ khi tính thuế TNDN?",pj:"次のうち法人所得税で損金算入できないものはどれか。",
+  o:[["Chi trả cổ tức của cổ phiếu phổ thông, mua bán cổ phiếu quỹ","普通株式の配当支払い、自己株式の売買"],["Chi phí khấu hao TSCĐ dùng cho SXKD đúng quy định","規定どおりの事業用固定資産の減価償却費"],["Chi phí quảng cáo có hóa đơn hợp pháp","適法な請求書のある広告費"],["Chi phí nghiên cứu thị trường","市場調査費"]],a:0,
+  h:["Liên quan trực tiếp đến tăng, giảm vốn chủ sở hữu.","純資産の増減に直接関係する支出。"],
+  e:["Không được trừ: chi trả cổ tức của cổ phiếu (trừ cổ tức của cổ phiếu thuộc loại nợ phải trả), mua bán cổ phiếu quỹ và các khoản chi khác liên quan trực tiếp đến việc tăng, giảm vốn chủ sở hữu.","損金不算入：株式の配当支払い（負債に分類される株式の配当を除く）、自己株式の売買など、純資産の増減に直接関係する支出。"],
+  v:[["cổ phiếu quỹ","自己株式（金庫株）"],["tăng, giảm vốn chủ sở hữu","純資産の増減"],["nợ phải trả","負債"]]},
+ {t:"cit",p:"Thu nhập của doanh nghiệp từ dự án đầu tư mới tại địa bàn có điều kiện kinh tế – xã hội KHÓ KHĂN (không phải đặc biệt khó khăn) được áp dụng thuế suất ưu đãi nào?",pj:"社会経済的に「困難な」地域（特に困難ではない）での新規投資プロジェクトの所得に適用される優遇税率は？",
+  o:[["10% trong 15 năm","15年間10%"],["17% trong 10 năm","10年間17%"],["15% trong toàn bộ thời gian","全期間15%"],["20% trong 5 năm","5年間20%"]],a:1,
+  h:["Thuế suất 20% trước đây, 17% từ 01/01/2016.","以前は20%、2016年1月1日から17%。"],
+  e:["Thuế suất 20% (17% áp dụng từ 01/01/2016) trong 10 năm đối với thu nhập từ dự án đầu tư mới tại địa bàn có điều kiện KT–XH khó khăn và một số dự án như sản xuất thép cao cấp, sản phẩm tiết kiệm năng lượng…","社会経済的に困難な地域での新規プロジェクトや高級鉄鋼・省エネ製品の製造などの所得には、10年間20%（2016年1月1日から17%）の税率を適用。"],
+  v:[["địa bàn có điều kiện kinh tế – xã hội khó khăn","社会経済的に困難な地域"],["thép cao cấp","高級鉄鋼"],["sản phẩm tiết kiệm năng lượng","省エネ製品"]]},
+ {t:"cit",p:"Thu nhập của doanh nghiệp trồng trọt, chăn nuôi, chế biến trong lĩnh vực nông nghiệp, thủy sản (ở địa bàn không thuộc diện khó khăn) được áp dụng thuế suất bao nhiêu?",pj:"困難地域以外での栽培・畜産・農水産加工企業の所得に適用される税率は？",
+  o:[["10%",""],["15%",""],["17%",""],["20%",""]],a:1,
+  h:["Mức ưu đãi dành cho lĩnh vực nông nghiệp.","農業分野向けの優遇税率。"],
+  e:["Áp dụng thuế suất 15% đối với thu nhập của doanh nghiệp trồng trọt, chăn nuôi, chế biến trong lĩnh vực nông nghiệp và thủy sản không thuộc địa bàn có điều kiện KT–XH khó khăn hoặc đặc biệt khó khăn.","社会経済的に困難・特に困難な地域以外での栽培・畜産・農水産加工企業の所得には15%を適用。"],
+  v:[["trồng trọt, chăn nuôi","栽培、畜産"],["thủy sản","水産"],["chế biến","加工"]]},
+ {t:"cit",p:"Ưu đãi \"miễn thuế 2 năm, giảm 50% số thuế phải nộp trong 4 năm tiếp theo\" là loại ưu đãi nào?",pj:"「2年免税、続く4年50%減税」はどの種類の優遇か。",
+  o:[["Ưu đãi về thuế suất","税率の優遇"],["Ưu đãi về thời gian miễn thuế, giảm thuế","免税・減税期間の優遇"],["Ưu đãi về chuyển lỗ","欠損金繰越の優遇"],["Ưu đãi về khấu hao","減価償却の優遇"]],a:1,
+  h:["Mức cao hơn là 4 năm miễn, 9 năm giảm 50%.","より手厚いのは4年免税・9年50%減税。"],
+  e:["Ưu đãi TNDN gồm ưu đãi về thuế suất (10%, 15%, 17%) và ưu đãi về thời gian miễn, giảm thuế (miễn 4 năm, giảm 50% trong 9 năm; miễn 2 năm, giảm 50% trong 4 năm…).","法人税の優遇には、税率の優遇（10%・15%・17%）と免税・減税期間の優遇（4年免税・9年50%減税、2年免税・4年50%減税など）がある。"],
+  v:[["ưu đãi về thời gian miễn thuế, giảm thuế","免税・減税期間の優遇"],["ưu đãi về thuế suất","税率の優遇"]]},
+
+ /* 個人所得税 追加 */
+ {t:"pit",p:"Cá nhân không cư trú có thu nhập từ tiền lương phát sinh tại Việt Nam là 50 triệu đồng trong tháng. Thuế TNCN phải nộp là?",pj:"非居住者の今月のベトナム源泉の給与所得が5,000万ドン。個人所得税は？",
+  o:[["5 triệu đồng","500万ドン"],["10 triệu đồng","1,000万ドン"],["7,75 triệu đồng","775万ドン"],["Không phải nộp","納税不要"]],a:1,
+  h:["20% trên thu nhập chịu thuế, không giảm trừ gia cảnh.","課税対象所得の20%、家族控除なし。"],
+  e:["Cá nhân không cư trú: thuế TNCN từ tiền lương = thu nhập chịu thuế × 20% = 50 × 20% = 10 triệu đồng (không áp dụng giảm trừ gia cảnh).","非居住者の給与所得税＝課税対象所得×20%＝50×20%＝1,000万ドン（家族控除なし）。"],
+  v:[["phát sinh tại Việt Nam","ベトナム源泉の（ベトナムで発生した）"],["giảm trừ gia cảnh","家族控除"]]},
+ {t:"pit",p:"Ông C chuyển nhượng một căn nhà với giá 3 tỷ đồng (không thuộc trường hợp miễn thuế). Thuế TNCN phải nộp là?",pj:"Cさんが住宅を30億ドンで譲渡した（免税には当たらない）。個人所得税は？",
+  o:[["30 triệu đồng","3,000万ドン"],["60 triệu đồng","6,000万ドン"],["3 triệu đồng","300万ドン"],["150 triệu đồng","1億5,000万ドン"]],a:1,
+  h:["2% trên giá chuyển nhượng.","譲渡価格の2%。"],
+  e:["Thuế TNCN từ chuyển nhượng bất động sản = 2% × giá chuyển nhượng = 3.000 × 2% = 60 triệu đồng.","不動産譲渡の個人所得税＝譲渡価格×2%＝30億×2%＝6,000万ドン。"],
+  v:[["căn nhà","住宅（1戸）"],["giá chuyển nhượng","譲渡価格"]]},
+ {t:"pit",p:"Bà D bán cổ phiếu niêm yết với giá trị giao dịch 500 triệu đồng. Thuế TNCN phải nộp là?",pj:"Dさんが上場株式を取引額5億ドンで売却した。個人所得税は？",
+  o:[["0,5 triệu đồng","50万ドン"],["5 triệu đồng","500万ドン"],["10 triệu đồng","1,000万ドン"],["Tùy lãi hay lỗ","損益次第"]],a:0,
+  h:["0,1% trên giá chuyển nhượng từng lần, không phụ thuộc lãi lỗ.","1回ごとの譲渡価格の0.1%で、損益に関係しない。"],
+  e:["Thuế TNCN = 500 × 0,1% = 0,5 triệu đồng. Thời điểm xác định thu nhập đối với chứng khoán niêm yết là khi Sở giao dịch chứng khoán công bố giá thực hiện.","個人所得税＝5億×0.1%＝50万ドン。上場株式の所得の確定時点は、証券取引所が約定価格を公表した時点。"],
+  v:[["cổ phiếu niêm yết","上場株式"],["giá thực hiện","約定価格"],["Sở giao dịch chứng khoán","証券取引所"]]},
+ {t:"pit",p:"Cá nhân có nơi ở thường xuyên tại Việt Nam nhưng thực tế có mặt dưới 183 ngày trong năm và không chứng minh được là cá nhân cư trú của nước nào. Cá nhân này là?",pj:"ベトナムに恒常的な住所があるが、実際の滞在は年183日未満で、どの国の居住者かを証明できない個人は？",
+  o:[["Cá nhân không cư trú","非居住者"],["Cá nhân cư trú tại Việt Nam","ベトナムの居住者"],["Không phải nộp thuế TNCN","個人所得税を納めなくてよい"],["Do cơ quan thuế tự quyết định","税務当局が自由に決める"]],a:1,
+  h:["Tiêu chí nơi ở thường xuyên.","恒常的な住所の基準。"],
+  e:["Cá nhân có nơi ở thường xuyên tại Việt Nam nhưng thực tế có mặt dưới 183 ngày trong năm tính thuế mà không chứng minh được là cá nhân cư trú của nước nào thì là cá nhân cư trú tại Việt Nam.","ベトナムに恒常的な住所があり、実際の滞在が183日未満でも、どの国の居住者かを証明できなければベトナムの居住者となる。"],
+  v:[["nơi ở thường xuyên","恒常的な住所"],["chứng minh","証明する"],["năm tính thuế","課税年度"]]},
+ {t:"pit",p:"Cá nhân không cư trú phải nộp thuế TNCN đối với thu nhập nào?",pj:"非居住者が個人所得税を納めるのはどの所得か。",
+  o:[["Thu nhập toàn cầu","全世界所得"],["Thu nhập phát sinh tại Việt Nam, không phân biệt nơi trả và nơi nhận thu nhập","支払地・受取地を問わず、ベトナム源泉の所得"],["Chỉ thu nhập nhận tại Việt Nam","ベトナムで受け取った所得だけ"],["Chỉ thu nhập do tổ chức Việt Nam trả","ベトナムの組織が支払った所得だけ"]],a:1,
+  h:["Cá nhân cư trú: thu nhập toàn cầu.","居住者は全世界所得。"],
+  e:["Cá nhân cư trú nộp thuế trên thu nhập phát sinh trong và ngoài lãnh thổ Việt Nam; cá nhân không cư trú chỉ nộp thuế đối với thu nhập phát sinh tại Việt Nam, không phân biệt nơi chi trả, nơi nhận thu nhập.","居住者はベトナム国内外で生じた所得に課税される。非居住者は、支払地・受取地を問わず、ベトナム源泉の所得だけに課税される。"],
+  v:[["thu nhập toàn cầu","全世界所得"],["nơi chi trả","支払地"],["nơi nhận","受取地"]]},
+ {t:"pit",p:"Cá nhân có thu nhập từ tiền lương, tiền công từ bao nhiêu trở xuống thì không phải khai người phụ thuộc (theo tài liệu ôn thi)?",pj:"受験テキストによれば、給与所得がいくら以下の個人は扶養家族を申告しなくてよいか。",
+  o:[["9 triệu đồng/tháng","月900万ドン"],["11 triệu đồng/tháng","月1,100万ドン"],["15,5 triệu đồng/tháng","月1,550万ドン"],["20 triệu đồng/tháng","月2,000万ドン"]],a:1,
+  h:["Bằng mức giảm trừ cho bản thân.","本人控除額と同じ。"],
+  e:["Cá nhân có thu nhập từ tiền lương, tiền công từ 11 triệu đồng/tháng trở xuống thì không phải khai người phụ thuộc (vì đã được giảm trừ hết bằng mức giảm trừ bản thân). Lưu ý mức giảm trừ đã được điều chỉnh sau thời điểm tài liệu.","給与所得が月1,100万ドン以下の個人は扶養家族を申告しなくてよい（本人控除で控除しきれるため）。控除額はテキストの時点より後に改定されている点に注意。"],
+  v:[["khai người phụ thuộc","扶養家族を申告する"],["giảm trừ bản thân","本人控除"]]},
+ {t:"pit",p:"Ông E nhận tiền bản quyền 30 triệu đồng theo một hợp đồng chuyển giao quyền sử dụng tác phẩm. Phần thu nhập tính thuế TNCN là?",pj:"Eさんが著作物の使用権移転契約1件で3,000万ドンのロイヤルティを受け取った。個人所得税の課税所得は？",
+  o:[["30 triệu đồng","3,000万ドン"],["20 triệu đồng","2,000万ドン"],["10 triệu đồng","1,000万ドン"],["0","ゼロ"]],a:1,
+  h:["Phần vượt trên 10 triệu đồng theo hợp đồng.","契約ごとに1,000万ドンを超える部分。"],
+  e:["Thu nhập tính thuế từ bản quyền là phần vượt trên 10 triệu đồng theo hợp đồng chuyển nhượng: 30 − 10 = 20 triệu đồng.","ロイヤルティの課税所得は契約ごとに1,000万ドンを超える部分：30−10＝2,000万ドン。"],
+  v:[["tiền bản quyền","ロイヤルティ（著作権料）"],["tác phẩm","著作物"],["phần vượt trên","〜を超える部分"]]},
+
+ /* 税務管理 追加 */
+ {t:"adm",p:"Khi số tiền thuế nợ được \"khoanh\", hệ quả chính là gì?",pj:"滞納税額が「khoanh（凍結）」された場合の主な効果は？",
+  o:[["Được xóa nợ hoàn toàn","債務が完全に免除される"],["Không tính tiền chậm nộp đối với khoản thuế được khoanh và theo dõi riêng","凍結された税額に延滞金を課さず、別に管理する"],["Phải nộp ngay trong 10 ngày","10日以内に直ちに納付する"],["Bị cưỡng chế ngay","直ちに強制執行される"]],a:1,
+  h:["Khác với xóa nợ.","債務免除とは異なる。"],
+  e:["Bản chất của khoanh tiền thuế nợ là không tính tiền chậm nộp đối với các khoản thuế được khoanh và theo dõi riêng các khoản này (không phải xóa nợ).","滞納税額の凍結とは、凍結した税額に延滞金を課さず、別に管理すること（債務免除ではない）。"],
+  v:[["khoanh tiền thuế nợ","滞納税額の凍結（棚上げ）"],["xóa nợ","債務免除"],["theo dõi riêng","別に管理する"]]},
+ {t:"adm",p:"Các chức năng quản lý thuế gồm mấy nhóm cơ bản?",pj:"税務管理の機能は基本的にいくつのグループからなるか。",
+  o:[["2 nhóm: thu thuế và hoàn thuế","2グループ：徴税と還付"],["4 nhóm: hoạch định, tổ chức, chỉ đạo, kiểm tra","4グループ：計画、組織、指導、検査"],["3 nhóm: kê khai, nộp, quyết toán","3グループ：申告、納付、確定申告"],["5 nhóm theo sắc thuế","税目別に5グループ"]],a:1,
+  h:["Gắn với các chức năng quản lý nói chung.","経営管理の一般的な機能と同じ。"],
+  e:["Các chức năng quản lý thuế gồm 4 nhóm: hoạch định (lập kế hoạch, chuẩn bị điều kiện); tổ chức (bộ máy, nhân sự, ra quyết định); chỉ đạo (hướng dẫn, phối hợp, điều chỉnh); kiểm tra, giám sát.","税務管理の機能は4グループ：計画（計画策定・条件整備）、組織（機構・人事・意思決定）、指導（指導・調整・修正）、検査・監督。"],
+  v:[["hoạch định","計画立案"],["chỉ đạo","指導、指揮"],["kiểm tra, giám sát","検査・監督"]]},
+ {t:"adm",p:"Người nộp thuế tự tính thuế thì thời hạn nộp thuế chậm nhất là khi nào?",pj:"納税者が自ら税額を計算する場合、納付期限はいつか。",
+  o:[["10 ngày sau thời hạn nộp hồ sơ khai thuế","申告期限の10日後"],["Ngày cuối cùng của thời hạn nộp hồ sơ khai thuế","申告書の提出期限の最終日"],["Ngày cuối cùng của năm","年末"],["Khi cơ quan thuế ra thông báo","税務当局が通知したとき"]],a:1,
+  h:["Thời hạn nộp thuế gắn với thời hạn khai.","納付期限は申告期限と連動する。"],
+  e:["Trường hợp người nộp thuế tính thuế, thời hạn nộp thuế chậm nhất là ngày cuối cùng của thời hạn nộp hồ sơ khai thuế (khai sai thì theo thời hạn của kỳ có sai sót).","納税者が自ら計算する場合、納付期限は申告書提出期限の最終日（誤りがあった場合は誤りのあった期の期限）。"],
+  v:[["tự tính thuế","自ら税額を計算する（自主申告）"],["thời hạn nộp thuế","納付期限"]]}
+];
+
+{ const ord=Object.keys(TOPICS); Q.sort((a,b)=>ord.indexOf(a.t)-ord.indexOf(b.t)); }
+{ const c={}; Q.forEach(q=>{ c[q.t]=(c[q.t]||0)+1; q.n=c[q.t]; q.label=TOPICS[q.t].short+q.n; }); }
+/* 定型表現: [VN, JP, 問題文に含まれるかを判定する正規表現] */
+const FIXED = [
+  ["theo Luật … / theo pháp luật …","〜法によれば（例：theo Luật thuế GTGT）",/\btheo (Luật|pháp luật|tài liệu)/i],
+  ["… nào sau đây (ĐÚNG / KHÔNG)","次のうちどれが（正しい／当たらない）か",/nào sau đây/i],
+  ["là bao nhiêu / bao nhiêu","いくらか",/bao nhiêu/i],
+  ["phải nộp","納付すべき",/phải nộp/i],
+  ["được trừ / không được trừ","損金算入できる／できない",/được trừ/i],
+  ["được khấu trừ / được hoàn","控除できる／還付される",/khấu trừ|được hoàn|hoàn thuế/i],
+  ["từ … trở lên / từ … trở xuống","〜以上／〜以下",/trở (lên|xuống)/i],
+  ["không vượt quá / vượt quá","〜を超えない／〜を超える",/vượt (quá|trên)/i],
+  ["chưa có thuế / đã có thuế","税抜き／税込み",/(chưa|đã) (có|gồm) (thuế|VAT)/i],
+  ["như thế nào","どのように",/như thế nào/i],
+  ["khi nào / thời điểm","いつ／時点",/khi nào|thời điểm/i],
+  ["thời hạn / hạn nộp / chậm nhất","期限／提出期限／遅くとも",/thời hạn|hạn nộp|chậm nhất/i],
+  ["trường hợp nào","どんな場合か",/trường hợp nào/i],
+  ["thuộc đối tượng (không) chịu thuế","課税（非課税）の対象である",/đối tượng.{0,12}chịu thuế/i],
+  ["đối với …","〜について、〜に対して",/đối với/i],
+  ["tiếp câu trước","前問の続き",/tiếp câu/i],
+  ["áp dụng","適用する",/áp dụng/i]
+];
+FIXED.forEach(f=>{ f[2]=Q.filter(q=>f[2].test(q.p)).map(q=>q.label); });
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let showJa = store.get("vcpa_ja"); if(showJa===null) showJa = true;
+let topic = store.get("vcpa_topic") || "all";
+if(topic!=="all" && !TOPICS[topic]) topic="all";
+let shuffle = false;
+let order = [];           // global indices of the current set
+let pos = 0;              // position in order
+let res = {};             // global index -> {pick, ok}
+let perms = {};           // global index -> display order of options
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const card = document.getElementById("quizCard");
+const chips = document.getElementById("topicChips");
+const bestKey = () => "vcpa_best_"+topic;
+
+function buildOrder(){
+  order = Q.map((q,i)=>i).filter(i=> topic==="all" || Q[i].t===topic);
+  if(shuffle){ for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; } }
+  perms = {};
+  Q.forEach((q,g)=>{ const p=q.o.map((_,i)=>i); for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];} perms[g]=p; });
+  pos = 0; res = {};
+}
+function renderChips(){
+  const cnt = t => t==="all" ? Q.length : Q.filter(q=>q.t===t).length;
+  const items = [["all","すべて"]].concat(Object.keys(TOPICS).map(k=>[k,TOPICS[k].name]));
+  chips.innerHTML = items.map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${topic===k}">${n}<span class="cnt">${cnt(k)}</span></button>`).join("")
+    + `<span class="spacer"></span><button class="chip" id="shuf" aria-pressed="${shuffle}">シャッフル</button>`;
+  chips.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ topic=b.dataset.t; store.set("vcpa_topic",topic); buildOrder(); renderChips(); render(); });
+  chips.querySelector("#shuf").onclick=()=>{ shuffle=!shuffle; buildOrder(); renderChips(); render(); };
+}
+function vocabTable(v){
+  return `<div class="tbl"><table><thead><tr><th>ベトナム語</th><th>日本語</th></tr></thead><tbody>${
+    v.map(r=>`<tr><td class="vn">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function progressBar(){
+  return `<div class="progress${order.length>30?" dense":""}" aria-hidden="true">${order.map((g,i)=>{const r=res[g];return `<span class="${r?(r.ok?"ok":"ng"):""} ${i===pos?"cur":""}"></span>`;}).join("")}</div>`;
+}
+function langToggle(){
+  return `<div class="toggle" role="group" aria-label="表示言語">
+    <button id="lvn" aria-pressed="${!showJa}">VNのみ</button>
+    <button id="lja" aria-pressed="${showJa}">VN＋日本語</button></div>`;
+}
+function render(){
+  if(pos >= order.length){ return renderResult(); }
+  const g = order[pos], q = Q[g], r = res[g];
+  const pm = perms[g];
+  const opts = pm.map((i,d)=>{
+    const o = q.o[i];
+    let cls = "opt";
+    if(r){ if(i===q.a) cls+=" correct"; else if(i===r.pick) cls+=" wrong"; }
+    const ja = showJa && o[1] ? `<span class="ja">${esc(o[1])}</span>` : "";
+    return `<button class="${cls}" data-i="${i}" ${r?"disabled":""}><span class="k">${"ABCD"[d]}</span><span><span class="vn">${esc(o[0])}</span>${ja}</span></button>`;
+  }).join("");
+  const fb = r ? `<div class="fb ${r.ok?"ok":"ng"}"><strong>${r.ok?"Chính xác!（正解）":"Chưa đúng.（不正解）正解は "+"ABCD"[pm.indexOf(q.a)]}</strong><span class="vn">${esc(q.e[0])}</span>${showJa?`<span class="ja">${esc(q.e[1])}</span>`:""}</div>` : "";
+  const fx = FIXED.filter(x=>x[2].includes(q.label));
+  card.innerHTML = `
+    <div class="row"><span class="qnum">Câu ${pos+1} / ${order.length}</span><span class="tag">${TOPICS[q.t].name} ${q.n}</span><span class="spacer"></span>${langToggle()}</div>
+    ${progressBar()}
+    <div class="prompt"><span class="vn">${esc(q.p)}</span>${showJa?`<span class="ja">${esc(q.pj)}</span>`:""}</div>
+    <div class="opts">${opts}</div>
+    ${fb}
+    ${!r?`<details><summary>Gợi ý（ヒント）</summary><div class="hint"><span class="vn">${esc(q.h[0])}</span>${showJa?`<span class="ja">${esc(q.h[1])}</span>`:""}</div></details>`:""}
+    <details open><summary>この問題の単語帳（${q.v.length+fx.length}語）</summary>${fx.length?`<p class="note">問題文の定型表現</p>${vocabTable(fx)}<p class="note">用語</p>`:""}${vocabTable(q.v)}</details>
+    <div class="row">
+      <button class="btn ghost" id="prev" ${pos===0?"disabled":""}>← 前へ</button>
+      <span class="spacer"></span>
+      <button class="btn" id="next">${pos===order.length-1?"結果を見る":"次へ →"}</button>
+    </div>`;
+  card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.i; res[g]={pick:i,ok:i===q.a}; render();
+  }));
+  card.querySelector("#lvn").onclick=()=>{showJa=false;store.set("vcpa_ja",false);render();};
+  card.querySelector("#lja").onclick=()=>{showJa=true;store.set("vcpa_ja",true);render();};
+  card.querySelector("#prev").onclick=()=>{pos--;render();};
+  card.querySelector("#next").onclick=()=>{pos++;render();};
+}
+function renderResult(){
+  const n = order.filter(g=>res[g]&&res[g].ok).length, done = order.filter(g=>res[g]).length;
+  const b = store.get(bestKey()); if(done===order.length && (b===null || n>b)) store.set(bestKey(), n);
+  const bb = store.get(bestKey());
+  const miss = order.map((g,i)=>({g,i})).filter(x=>!res[x.g]||!res[x.g].ok);
+  card.innerHTML = `
+    <h2>結果：${topic==="all"?"すべての分野":TOPICS[topic].name}</h2>
+    <div class="row"><span class="score">${n} / ${order.length}</span><span class="note">回答済み ${done}問${bb!==null?`・自己ベスト ${bb}`:""}</span></div>
+    ${progressBar()}
+    ${miss.length?`<p class="note">復習する問題：</p><div class="row">${miss.map(x=>`<button class="btn ghost" data-go="${x.i}">${Q[x.g].label}</button>`).join("")}</div>`:`<p>全問正解です。受験テキストで関連する規定も確認しておきましょう。</p>`}
+    <div class="row"><button class="btn" id="retry">最初からやり直す</button></div>`;
+  card.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{pos=+b.dataset.go; delete res[order[pos]]; render();});
+  card.querySelector("#retry").onclick=()=>{buildOrder();render();};
+}
+
+/* vocab view */
+const vsel = document.getElementById("vsel"), vq = document.getElementById("vq");
+vsel.innerHTML = `<option value="all">すべて</option><option value="fixed">問題文の定型表現</option>`
+  + Object.keys(TOPICS).map(k=>`<optgroup label="${TOPICS[k].name}"><option value="t:${k}">${TOPICS[k].name}（全問）</option>${Q.map((q,i)=>q.t===k?`<option value="${i}">${q.label}</option>`:"").join("")}</optgroup>`).join("");
+function renderVocab(){
+  const s = vq.value.trim().toLowerCase(), f = vsel.value;
+  const rows = [];
+  const hit = r => !s || r[0].toLowerCase().includes(s) || r[1].includes(s);
+  if(f==="all" || f==="fixed") FIXED.forEach(r=>{ if(hit(r)) rows.push(["定型",r]); });
+  if(f!=="fixed") Q.forEach((q,i)=>{
+    if(f!=="all" && !(f==="t:"+q.t) && f!==String(i)) return;
+    q.v.forEach(r=>{ if(hit(r)) rows.push([q.label,r]); }); });
+  document.getElementById("vbody").innerHTML = rows.length ? rows.map(([l,r])=>`<tr><td><span class="tag">${esc(l)}</span></td><td class="vn">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")
+    : `<tr><td colspan="3" class="note">該当する単語がありません。検索語を変えてください。</td></tr>`;
+  document.getElementById("vcount").textContent = `${rows.length}語`;
+}
+vq.addEventListener("input", renderVocab); vsel.addEventListener("change", renderVocab);
+
+/* routing */
+const views = ["exam","quiz","vocab"];
+function route(){
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "exam";
+  views.forEach(x=>document.getElementById("view-"+x).hidden = x!==v);
+  document.querySelectorAll("nav a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+window.addEventListener("hashchange", route);
+buildOrder(); renderChips(); render(); renderVocab(); route();
+</script>
+</body>
+</html>
